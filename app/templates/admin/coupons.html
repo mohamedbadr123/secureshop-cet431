@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Manage Coupons</h2>
+    <a href="{{ url_for('admin.coupon_new') }}" class="btn btn-primary"><i class="bi bi-plus"></i> Add Coupon</a>
+</div>
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>Code</th>
+            <th>Discount</th>
+            <th>Active</th>
+            <th>Audience</th>
+            <th>Created</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in coupons %}
+        <tr>
+            <td><code>{{ c.code }}</code></td>
+            <td>{{ c.discount_percent }}%</td>
+            <td>{% if c.is_active %}<span class="badge bg-success">Yes</span>{% else %}<span class="badge bg-secondary">No</span>{% endif %}</td>
+            <td>{% if c.is_public %}<span class="badge bg-info text-dark">Public</span>{% else %}<span class="badge bg-secondary">Issued</span>{% endif %}</td>
+            <td>{{ c.created_at.strftime('%Y-%m-%d') }}</td>
+            <td>
+                <form method="POST" action="{{ url_for('admin.coupon_delete', id=c.id) }}" class="d-inline" data-confirm="Delete coupon?">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

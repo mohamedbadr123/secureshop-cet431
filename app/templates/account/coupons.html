@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">My Coupons</h2>
+
+{% if rows %}
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Code</th>
+                <th>Discount</th>
+                <th>Issued</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                <td><code>{{ row.coupon.code }}</code></td>
+                <td>{{ row.coupon.discount_percent }}%
+                    {% if row.coupon.max_discount_amount %}
+                    <span class="text-muted small">(max ${{ '%.2f'|format(row.coupon.max_discount_amount) }})</span>
+                    {% endif %}
+                </td>
+                <td>{{ row.grant.issued_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>
+                    {% if row.used %}
+                    <span class="badge bg-secondary">Used</span>
+                    {% elif not row.coupon.is_active %}
+                    <span class="badge bg-secondary">Withdrawn</span>
+                    {% else %}
+                    <span class="badge bg-success">Available</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<p class="text-muted small">Enter the code on the checkout page to apply it. Each coupon can be used once.</p>
+{% else %}
+<div class="alert alert-info">No coupons have been issued to this account yet.</div>
+{% endif %}
+
+<a href="{{ url_for('account.index') }}" class="btn btn-outline-secondary">Back to account</a>
+{% endblock %}

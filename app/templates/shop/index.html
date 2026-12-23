@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <h2 class="mb-0">Products</h2>
+    <form class="d-flex gap-2" method="GET" action="{{ url_for('shop.index') }}">
+        <input type="text" name="q" class="form-control" placeholder="Search products..." value="{{ current_q }}">
+        <select name="category" class="form-select" style="width: auto;">
+            <option value="">All Categories</option>
+            {% for cat in categories %}
+            <option value="{{ cat }}" {% if cat == current_category %}selected{% endif %}>{{ cat }}</option>
+            {% endfor %}
+        </select>
+        <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i></button>
+    </form>
+</div>
+
+{% if products.items %}
+<div class="row g-4">
+    {% for product in products.items %}
+    <div class="col-6 col-md-4 col-lg-3">
+        <div class="card product-card h-100">
+            <img src="{{ product.image_url }}" class="card-img-top product-img" alt="{{ product.name }}"
+                 referrerpolicy="no-referrer" loading="lazy">
+            <div class="card-body d-flex flex-column">
+                <h6 class="card-title">{{ product.name }}</h6>
+                {% set blurb = product.description or '' %}
+                <p class="card-text text-muted small flex-grow-1">{{ blurb[:60] }}{% if blurb|length > 60 %}...{% endif %}</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="fw-bold text-primary">${{ '%.2f'|format(product.price) }}</span>
+                    <a href="{{ url_for('shop.product_detail', id=product.id) }}" class="btn btn-sm btn-outline-primary">View</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Pagination -->
+{% if products.pages > 1 %}
+<nav class="mt-4">
+    <ul class="pagination justify-content-center">
+        {% if products.has_prev %}
+        <li class="page-item"><a class="page-link" href="{{ url_for('shop.index', page=products.prev_num, q=current_q, category=current_category) }}">Previous</a></li>
+        {% endif %}
+        {% for p in products.iter_pages() %}
+            {% if p %}
+            <li class="page-item {% if p == products.page %}active{% endif %}">
+                <a class="page-link" href="{{ url_for('shop.index', page=p, q=current_q, category=current_category) }}">{{ p }}</a>
+            </li>
+            {% else %}
+            <li class="page-item disabled"><span class="page-link">…</span></li>
+            {% endif %}
+        {% endfor %}
+        {% if products.has_next %}
+        <li class="page-item"><a class="page-link" href="{{ url_for('shop.index', page=products.next_num, q=current_q, category=current_category) }}">Next</a></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+
+{% else %}
+<div class="alert alert-info">No products found.</div>
+{% endif %}
+{% endblock %}

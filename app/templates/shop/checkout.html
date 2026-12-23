@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">Checkout</h2>
+
+<div class="row">
+    <div class="col-md-7">
+        <div class="card mb-3">
+            <div class="card-header">Order Summary</div>
+            <ul class="list-group list-group-flush">
+                {% for item in items %}
+                <li class="list-group-item d-flex justify-content-between">
+                    <span>{{ item.product.name }} × {{ item.quantity }}</span>
+                    <span>${{ '%.2f'|format(item.subtotal()) }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Payment</h5>
+                <p class="mb-1">Subtotal: <strong>${{ '%.2f'|format(subtotal) }}</strong></p>
+                {% if discount > 0 %}
+                <p class="mb-1 text-success">Discount: −${{ '%.2f'|format(discount) }}
+                    {% if applied_coupon %}({{ applied_coupon.code }}){% endif %}
+                </p>
+                {% endif %}
+                <p class="mb-3 fs-5">Total: <strong class="text-primary">${{ '%.2f'|format(total) }}</strong></p>
+                <p class="small text-muted">Your store credit: ${{ '%.2f'|format(current_user.store_credit) }}</p>
+
+                <!-- Coupon form -->
+                <form method="POST" action="{{ url_for('shop.checkout') }}" class="mb-3">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <div class="input-group">
+                        <input type="text" name="coupon_code" class="form-control" placeholder="Coupon code" value="{{ applied_coupon.code if applied_coupon else '' }}">
+                        <button class="btn btn-outline-secondary" type="submit">Apply</button>
+                    </div>
+                </form>
+                {% if usable_coupons %}
+                <p class="small text-muted mb-3">
+                    Your coupons:
+                    {% for c in usable_coupons %}<code>{{ c.code }}</code> ({{ c.discount_percent }}% off){% if not loop.last %}, {% endif %}{% endfor %}
+                </p>
+                {% endif %}
+                {% if applied_coupon %}
+                <form method="POST" action="{{ url_for('shop.remove_coupon') }}" class="mb-3">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="btn btn-sm btn-link text-danger p-0">Remove coupon</button>
+                </form>
+                {% endif %}
+
+                <!-- Place order -->
+                <form method="POST" action="{{ url_for('shop.checkout') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-success w-100 btn-lg"
+                            {% if current_user.store_credit < total %}disabled{% endif %}>
+                        Pay with Store Credit
+                    </button>
+                </form>
+                {% if current_user.store_credit < total %}
+                <p class="text-danger small mt-2">Insufficient store credit.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+    <div class="col-md-5">
+        <img src="{{ product.image_url }}" class="img-fluid rounded shadow-sm" alt="{{ product.name }}"
+             referrerpolicy="no-referrer">
+    </div>
+    <div class="col-md-7">
+        <h2>{{ product.name }}</h2>
+        <p class="text-muted">{{ product.category }}</p>
+        <h3 class="text-primary mb-3">${{ '%.2f'|format(product.price) }}</h3>
+        <p>{{ product.description }}</p>
+        <p>
+            {% if product.stock > 0 %}
+            <span class="badge bg-success">In Stock ({{ product.stock }})</span>
+            {% else %}
+            <span class="badge bg-danger">Out of Stock</span>
+            {% endif %}
+        </p>
+
+        {% if current_user.is_authenticated and product.stock > 0 %}
+        <form method="POST" action="{{ url_for('shop.add_to_cart', product_id=product.id) }}" class="d-flex gap-2 align-items-center">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label class="form-label mb-0">Qty:</label>
+            <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" class="form-control" style="width: 80px;">
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-cart-plus"></i> Add to Cart
+            </button>
+        </form>
+        {% elif not current_user.is_authenticated %}
+        <a href="{{ url_for('auth.login') }}" class="btn btn-outline-primary">Login to add to cart</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

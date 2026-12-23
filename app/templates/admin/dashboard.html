@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">Admin Dashboard</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3 class="text-primary">{{ stats.users }}</h3>
+                <p class="mb-0">Users</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3 class="text-success">{{ stats.products }}</h3>
+                <p class="mb-0">Products</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3 class="text-info">{{ stats.orders }}</h3>
+                <p class="mb-0">Orders</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3 class="text-warning">{{ stats.coupons }}</h3>
+                <p class="mb-0">Coupons</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="list-group mb-4">
+    <a href="{{ url_for('admin.products') }}" class="list-group-item list-group-item-action">
+        <i class="bi bi-box-seam"></i> Manage Products
+    </a>
+    <a href="{{ url_for('admin.users') }}" class="list-group-item list-group-item-action">
+        <i class="bi bi-people"></i> Manage Users
+    </a>
+    <a href="{{ url_for('admin.coupons') }}" class="list-group-item list-group-item-action">
+        <i class="bi bi-ticket-perforated"></i> Manage Coupons
+    </a>
+</div>
+
+{% if recent_orders %}
+<h5>Recent Orders</h5>
+<table class="table table-sm">
+    <thead><tr><th>#</th><th>User</th><th>Total</th><th>Date</th></tr></thead>
+    <tbody>
+        {% for o in recent_orders %}
+        <tr>
+            <td>{{ o.id }}</td>
+            <td>{{ o.customer.username }}</td>
+            <td>${{ '%.2f'|format(o.total_amount) }}</td>
+            <td>{{ o.created_at.strftime('%Y-%m-%d') }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+{% endblock %}

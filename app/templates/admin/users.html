@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">Manage Users</h2>
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Credit</th>
+            <th>Admin</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for u in users %}
+        <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.username }}</td>
+            <td>{{ u.email }}</td>
+            <td>${{ '%.2f'|format(u.store_credit) }}</td>
+            <td>{% if u.is_admin %}<span class="badge bg-warning text-dark">Admin</span>{% else %}User{% endif %}</td>
+            <td>
+                {% if u.id != current_user.id %}
+                <form method="POST" action="{{ url_for('admin.toggle_admin', id=u.id) }}" class="d-inline">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-sm btn-outline-secondary">
+                        {% if u.is_admin %}Remove Admin{% else %}Make Admin{% endif %}
+                    </button>
+                </form>
+                {% else %}
+                <span class="text-muted small">(you)</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
