@@ -1,0 +1,48 @@
+{
+ "script": "lab3_cookie_tampering",
+ "lab": "Lab 3.1",
+ "title": "Cookie tampering: verify / user_id / is_admin",
+ "target": "http://127.0.0.1:5000",
+ "database": "/workspace/build/deliver/instance/secureshop.db",
+ "mode": "running instance",
+ "generated_at": "2026-12-23T04:06:23",
+ "checks": [
+  {
+   "id": "T1",
+   "name": "tampered session cookie accepted",
+   "verdict": "BLOCKED",
+   "detail": "HTTP 302, redirected to /auth/login?next=%2Faccount%2F: the cookie is signed",
+   "fix": "",
+   "payload": "session=<one character changed>",
+   "method": "GET",
+   "path": "/account/",
+   "status": 302
+  },
+  {
+   "id": "T2",
+   "name": "role taken from a plain cookie",
+   "verdict": "BLOCKED",
+   "detail": "HTTP 403: the extra cookies are ignored, identity comes from the session",
+   "fix": "",
+   "payload": "user_id=1&is_admin=1&verify=admin",
+   "method": "GET",
+   "path": "/admin/",
+   "status": 403
+  },
+  {
+   "id": "T3",
+   "name": "the unmodified session still works",
+   "verdict": "INFO",
+   "detail": "HTTP 200, so the rejections above are the signature check and not a broken login",
+   "fix": "",
+   "payload": "",
+   "method": "GET",
+   "path": "/account/",
+   "status": 200
+  }
+ ],
+ "summary": {
+  "BLOCKED": 2,
+  "INFO": 1
+ }
+}

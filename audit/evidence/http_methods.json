@@ -1,0 +1,48 @@
+{
+ "script": "http_methods",
+ "lab": "Lab 9",
+ "title": "Odd HTTP methods",
+ "target": "http://127.0.0.1:5000",
+ "database": "/workspace/build/deliver/instance/secureshop.db",
+ "mode": "running instance",
+ "generated_at": "2026-12-23T04:06:20",
+ "checks": [
+  {
+   "id": "M1",
+   "name": "TRACE echoes the request",
+   "verdict": "BLOCKED",
+   "detail": "TRACE answered 405 without echoing",
+   "fix": "the framework already refuses TRACE; keep it that way at the proxy",
+   "payload": "",
+   "method": "TRACE",
+   "path": "/",
+   "status": 405
+  },
+  {
+   "id": "M2",
+   "name": "PUT and DELETE on a POST-only route",
+   "verdict": "BLOCKED",
+   "detail": "both answered 405 / 405, nothing changed",
+   "fix": "declare methods explicitly on every route (Flask returns 405 for the rest)",
+   "payload": "",
+   "method": "PUT",
+   "path": "/cart/add/5",
+   "status": 405
+  },
+  {
+   "id": "M3",
+   "name": "PATCH and OPTIONS across the app",
+   "verdict": "INFO",
+   "detail": "/ PATCH 405 / OPTIONS 200; /account/ PATCH 405 / OPTIONS 200; /admin/ PATCH 405 / OPTIONS 200; /cart/add/5 PATCH 405 / OPTIONS 200; /account/orders/1 PATCH 405 / OPTIONS 200",
+   "fix": "",
+   "payload": "",
+   "method": "PATCH",
+   "path": "/, /account/, /admin/, /cart/add/5, /account/orders/1",
+   "status": null
+  }
+ ],
+ "summary": {
+  "BLOCKED": 2,
+  "INFO": 1
+ }
+}

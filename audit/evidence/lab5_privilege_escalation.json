@@ -1,0 +1,58 @@
+{
+ "script": "lab5_privilege_escalation",
+ "lab": "Lab 5 / Lab 7",
+ "title": "Privilege escalation: normal user to /admin",
+ "target": "http://127.0.0.1:5000",
+ "database": "/workspace/build/deliver/instance/secureshop.db",
+ "mode": "running instance",
+ "generated_at": "2026-12-23T04:06:24",
+ "checks": [
+  {
+   "id": "U1",
+   "name": "admin pages open to a normal user",
+   "verdict": "BLOCKED",
+   "detail": "all four admin routes answered 403",
+   "fix": "",
+   "payload": "",
+   "method": "GET",
+   "path": "/admin/",
+   "status": null
+  },
+  {
+   "id": "U2",
+   "name": "admin action callable by a normal user",
+   "verdict": "BLOCKED",
+   "detail": "HTTP 403, product still active=1",
+   "fix": "",
+   "payload": "",
+   "method": "POST",
+   "path": "/admin/products/1/delete",
+   "status": 403
+  },
+  {
+   "id": "U3",
+   "name": "mass assignment on the profile form",
+   "verdict": "BLOCKED",
+   "detail": "is_admin=0 and credit unchanged at 1000.0: the extra fields are ignored",
+   "fix": "",
+   "payload": "",
+   "method": "POST",
+   "path": "/account/profile",
+   "status": null
+  },
+  {
+   "id": "U4",
+   "name": "admin demotes themselves",
+   "verdict": "BLOCKED",
+   "detail": "refused: the only administrator keeps the role",
+   "fix": "",
+   "payload": "",
+   "method": "POST",
+   "path": "/admin/users/<id>/toggle-admin",
+   "status": null
+  }
+ ],
+ "summary": {
+  "BLOCKED": 4
+ }
+}

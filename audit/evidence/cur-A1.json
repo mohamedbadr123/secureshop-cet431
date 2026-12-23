@@ -1,0 +1,98 @@
+{
+ "id": "A1",
+ "title": "Checkout race condition (double-spend of store credit and stock)",
+ "objective": "Place several orders from one cart and one balance by submitting checkout in parallel.",
+ "steps": [
+  {
+   "n": 1,
+   "label": "POST /auth/register (username=racer)",
+   "method": "POST",
+   "path": "/auth/register",
+   "status": 200,
+   "request_body": "username=racer&email=racer@example.com&full_name=Racer&password=Aq7#kLm2Qz9Rt&password2=Aq7#kLm2Qz9Rt",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=eyJjc3JmX3Rva2VuIjoiM2IyNTZhNmUxN2Q3NjFhMTEwZWU4OTdjN2MxNTU3MzhkYjMxZGFmYyJ9.ayquqA.DBZ8NW3k2DHASSgWM6vr6jCChKo; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "\ufeff Login \u2013 SecureShop SecureShop Products Login Register Registration successful! You can now log in. Welcome coupon SIGNUP30 (30% off) is now in your account. Login Username Password Remember Me Don't have an account? Register SecureShop \u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a special discount coupon instantly. Subscribe",
+   "note": ""
+  },
+  {
+   "n": 2,
+   "label": "POST /auth/login (username=racer)",
+   "method": "POST",
+   "path": "/auth/login",
+   "status": 200,
+   "request_body": "username=racer&password=Aq7#kLm2Qz9Rt",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Home \u2013 SecureShop SecureShop Products Cart My Orders My Coupons $1000.00 racer Profile Change Password My Coupons Orders Logout Welcome back, racer! Your WELCOME10 coupon (10% off) has been added to your account. Products All Categories Electronics Clothing Home Accessories Bluetooth Speaker Portable waterproof speaker with deep bass. $39.99 View Desk Lamp LED desk lamp with adjustable brightness and color temperatu. ...",
+   "note": ""
+  },
+  {
+   "n": 3,
+   "label": "POST /cart/add/5 (quantity=4)",
+   "method": "POST",
+   "path": "/cart/add/5",
+   "status": 200,
+   "request_body": "quantity=4",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Shopping Cart \u2013 SecureShop SecureShop Products Cart My Orders My Coupons $1000.00 racer Profile Change Password My Coupons Orders Logout Added Coffee Maker to cart. Shopping Cart Product Price Quantity Subtotal Coffee Maker $59.99 Update $239.96 Total: $239.96 Continue Shopping Proceed to Checkout SecureShop \u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a sp ...",
+   "note": "Cart: 4 x Coffee Maker at $59.99"
+  },
+  {
+   "n": 4,
+   "label": "GET /checkout (order summary before the race)",
+   "method": "GET",
+   "path": "/checkout",
+   "status": 200,
+   "request_body": "",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8"
+   },
+   "response_body": "Checkout \u2013 SecureShop SecureShop Products Cart My Orders My Coupons $1000.00 racer Profile Change Password My Coupons Orders Logout Checkout Order Summary Coffee Maker \u00d7 4 $239.96 Payment Subtotal: $239.96 Total: $239.96 Your store credit: $1000.00 Apply Your coupons: WELCOME10 (10% off), SIGNUP30 (30% off) Pay with Store Credit SecureShop \u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subs ...",
+   "note": ""
+  },
+  {
+   "n": 5,
+   "label": "6 x POST /checkout fired at the same instant (parallel)",
+   "method": "POST",
+   "path": "/checkout",
+   "status": "mixed",
+   "request_body": "(empty body, 6 concurrent requests, same session cookie)",
+   "response_headers": {},
+   "response_body": "[\n {\n  \"status\": 200,\n  \"final_url\": \"/cart\",\n  \"messages\": [\n   \"Your cart is empty. Browse products SecureShop \\u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a special discount coupon instantly.\"\n  ],\n  \"excerpt\": \"Shopping Cart \\u2013 SecureShop SecureShop Products Cart My Orders My Coupons $760.04 racer Profile Change Password My Coupons Orders Logout Shopping Cart Your cart is empty. Browse products SecureShop \\u2013 C ...\",\n  \"elapsed_ms\": 70\n },\n {\n  \"status\": 200,\n  \"final_url\": \"/cart\",\n  \"messages\": [\n   \"Your cart is empty. Browse products SecureShop \\u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a special discount coupon instantly.\"\n  ],\n  \"excerpt\": \"Shopping Cart \\u2013 SecureShop SecureShop Products Cart My Orders My Coupons $760.04 racer Profile Change Password My Coupons Orders Logout Shopping Cart Your cart is empty. Browse products SecureShop \\u2013 C ...\",\n  \"elapsed_ms\": 71\n },\n {\n  \"status\": 200,\n  \"final_url\": \"/cart\",\n  \"messages\": [\n   \"Your cart is empty. Browse products SecureShop \\u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a special discount coupon instantly.\"\n  ],\n  \"excerpt\": \"Shopping Cart \\u2013 SecureShop SecureShop Products Cart My Orders My Coupons $760.04 racer Profile Change Password My Coupons Orders Logout Shopping Cart Your cart is empty. Browse products SecureShop \\u2013 C ...\",\n  \"elapsed_ms\": 50\n },\n {\n  \"status\": 200,\n  \"final_url\": \"/cart\",\n  \"messages\": [\n   \"Your cart is empty. Browse products SecureShop \\u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a special discount coupon instantly.\"\n  ],\n  \"excerpt\": \"Shopping Cart \\u2013 SecureShop SecureShop Products Cart My Orders My Coupons $760.04 racer Profile Change Password My Coupons Orders Logout Shopping Cart Your cart is empty. Browse products SecureShop \\u2013 C ...\",\n  \"elapsed_ms\": 71\n },\n {\n  \"status\": 200,\n  \"final_url\": \"/account/orders\",\n  \"messages\": [],\n  \"excerpt\": \"My Orders \\u2013 SecureShop SecureShop Products Cart My Orders My Coupons $760.04 racer Profile Change Password My Coupons Orders Logout My Orders Order # Date Total Status #1 2026-12-22 17:08 $239.96 Comp ...\",\n  \"elapsed_ms\": 64\n },\n {\n  \"status\": 200,\n  \"final_url\": \"/cart\",\n  \"messages\": [\n   \"Your cart is empty. Browse products SecureShop \\u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a special discount coupon instantly.\"\n  ],\n  \"excerpt\": \"Shopping Cart \\u2013 SecureShop SecureShop Products Cart My Orders My Coupons $760.04 racer Profile Change Password My Coupons Orders Logout Shopping Cart Your cart is empty. Browse products SecureShop \\u2013 C ...\",\n  \"elapsed_ms\": 77\n }\n]",
+   "note": "Each row is one parallel request."
+  }
+ ],
+ "db": {
+  "before": {
+   "store_credit": 1000.0,
+   "stock": 20,
+   "orders": 0
+  },
+  "after": {
+   "store_credit": 760.04,
+   "stock": 16,
+   "orders": 1,
+   "order_ids": [
+    1
+   ],
+   "goods_value": 239.96,
+   "units_sold": 4
+  },
+  "charged": 239.96
+ },
+ "verdict": "BLOCKED",
+ "notes": [
+  "Only 1 order was created from 6 parallel submits; the account was charged $239.96 and stock moved 20 -> 16."
+ ],
+ "build": "cur",
+ "duration_s": 0.4,
+ "db_path": "/workspace/build/runs/cur-A1/secureshop.db"
+}

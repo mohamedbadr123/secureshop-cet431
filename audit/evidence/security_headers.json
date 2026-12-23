@@ -1,0 +1,59 @@
+{
+ "script": "security_headers",
+ "lab": "Lab 9",
+ "title": "Security headers, server version and debug traces",
+ "target": "http://127.0.0.1:5000",
+ "database": "/workspace/build/deliver/instance/secureshop.db",
+ "mode": "running instance",
+ "generated_at": "2026-12-23T04:06:26",
+ "checks": [
+  {
+   "id": "H1",
+   "name": "security headers",
+   "verdict": "BLOCKED",
+   "detail": "all 5 present: X-Frame-Options, X-Content-Type-Options, Content-Security-Policy, Referrer-Policy, Permissions-Policy",
+   "fix": "",
+   "payload": "",
+   "method": "GET",
+   "path": "/",
+   "status": 200
+  },
+  {
+   "id": "H2",
+   "name": "server version disclosure",
+   "verdict": "BLOCKED",
+   "detail": "Server: SecureShop",
+   "fix": "",
+   "payload": "",
+   "method": "GET",
+   "path": "/",
+   "status": 200
+  },
+  {
+   "id": "H3",
+   "name": "debug traces or an interactive console",
+   "verdict": "BLOCKED",
+   "detail": "no console (404) and no traceback in the 404 page",
+   "fix": "",
+   "payload": "",
+   "method": "GET",
+   "path": "/console",
+   "status": 404
+  },
+  {
+   "id": "H4",
+   "name": "HSTS",
+   "verdict": "INFO",
+   "detail": "not sent over plain HTTP, which is correct; it is added when request.is_secure is true",
+   "fix": "",
+   "payload": "",
+   "method": "GET",
+   "path": "/",
+   "status": 200
+  }
+ ],
+ "summary": {
+  "BLOCKED": 3,
+  "INFO": 1
+ }
+}

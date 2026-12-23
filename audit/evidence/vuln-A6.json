@@ -1,0 +1,134 @@
+{
+ "id": "A6",
+ "title": "Cross-site request forgery on account state",
+ "objective": "Change the state of a signed-in account from a page on another origin.",
+ "steps": [
+  {
+   "n": 1,
+   "label": "POST /auth/register (username=csrfvictim)",
+   "method": "POST",
+   "path": "/auth/register",
+   "status": 200,
+   "request_body": "username=csrfvictim&email=csrfvictim@example.com&full_name=Csrfvictim&password=Aq7#kLm2Qz9Rt&password2=Aq7#kLm2Qz9Rt",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=eyJjc3JmX3Rva2VuIjoiZTgzZDdkM2FmZDgwNDY0YmM3NjBjMDI1YzMwYTlkOWNhOTMzOWY0YiJ9.ayqupA.CqWRsKFGMiOpRNB3pAmnw19YWkE; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "\ufeff Login \u2013 SecureShop SecureShop Products Login Register Registration successful! You can now log in. Welcome coupon SIGNUP30 (30% off) is now in your account. Login Username Password Remember Me Don't have an account? Register SecureShop \u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a special discount coupon instantly. Subscribe",
+   "note": ""
+  },
+  {
+   "n": 2,
+   "label": "POST /auth/login (username=csrfvictim)",
+   "method": "POST",
+   "path": "/auth/login",
+   "status": 200,
+   "request_body": "username=csrfvictim&password=Aq7#kLm2Qz9Rt",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Home \u2013 SecureShop SecureShop Products Cart My Orders My Coupons $1000.00 csrfvictim Profile Change Password My Coupons Orders Logout Welcome back, csrfvictim! Your WELCOME10 coupon (10% off) has been added to your account. Products All Categories Electronics Clothing Home Accessories Desk Lamp LED desk lamp with adjustable brightness and color temperatu... $29.99 View Coffee Maker Programmable 12-cup coffee maker wit ...",
+   "note": ""
+  },
+  {
+   "n": 3,
+   "label": "GET /account/profile (page that carries the token)",
+   "method": "GET",
+   "path": "/account/profile",
+   "status": 200,
+   "request_body": "",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8"
+   },
+   "response_body": "Edit Profile \u2013 SecureShop SecureShop Products Cart My Orders My Coupons $1000.00 csrfvictim Profile Change Password My Coupons Orders Logout Edit Profile Username Full Name Email Current Password Only needed when you change the email address. Store Credit SecureShop \u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a special discount coupon instantly. Subscribe",
+   "note": ""
+  },
+  {
+   "n": 4,
+   "label": "POST /account/profile from a foreign origin, NO csrf_token",
+   "method": "POST",
+   "path": "/account/profile",
+   "status": 400,
+   "request_body": "(no csrf_token field) full_name=Owned&email=attacker@evil.example",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8"
+   },
+   "response_body": "Bad request \u2013 SecureShop SecureShop Products Cart My Orders My Coupons $1000.00 csrfvictim Profile Change Password My Coupons Orders Logout 400 Bad request The request could not be processed. Reload the page and try again. Back to products SecureShop \u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a special discount coupon instantly. Subscribe",
+   "note": "The forged request an attacker page would submit."
+  },
+  {
+   "n": 5,
+   "label": "POST /account/profile from a foreign origin, NO csrf_token, name only",
+   "method": "POST",
+   "path": "/account/profile",
+   "status": 400,
+   "request_body": "(no csrf_token field) full_name=Owned&email=csrfvictim@example.com",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8"
+   },
+   "response_body": "Bad request \u2013 SecureShop SecureShop Products Cart My Orders My Coupons $1000.00 csrfvictim Profile Change Password My Coupons Orders Logout 400 Bad request The request could not be processed. Reload the page and try again. Back to products SecureShop \u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a special discount coupon instantly. Subscribe",
+   "note": "Proves the rejection is CSRF, not the email-change rule."
+  },
+  {
+   "n": 6,
+   "label": "POST /account/profile WITH the session csrf_token (control)",
+   "method": "POST",
+   "path": "/account/profile",
+   "status": 200,
+   "request_body": "full_name=Legitimate Change&email=csrfvictim@example.com",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Edit Profile \u2013 SecureShop SecureShop Products Cart My Orders My Coupons $1000.00 csrfvictim Profile Change Password My Coupons Orders Logout Profile updated successfully. Edit Profile Username Full Name Email Current Password Only needed when you change the email address. Store Credit SecureShop \u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a special discoun ...",
+   "note": "Same endpoint, correct token: shows the endpoint itself works."
+  },
+  {
+   "n": 7,
+   "label": "POST /account/profile WITH csrf_token, email change, no current password",
+   "method": "POST",
+   "path": "/account/profile",
+   "status": 200,
+   "request_body": "full_name=Legitimate Change&email=attacker@evil.example",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Edit Profile \u2013 SecureShop SecureShop Products Cart My Orders My Coupons $1000.00 csrfvictim Profile Change Password My Coupons Orders Logout Enter your current password to change your email address. Edit Profile Username Full Name Email Current Password Only needed when you change the email address. Store Credit SecureShop \u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our news ...",
+   "note": "Second, independent control on the same field."
+  }
+ ],
+ "db": {
+  "before": {
+   "email": "csrfvictim@example.com",
+   "full_name": "Csrfvictim"
+  },
+  "after_forged": {
+   "email": "csrfvictim@example.com",
+   "full_name": "Csrfvictim"
+  },
+  "after_forged_name_only": {
+   "email": "csrfvictim@example.com",
+   "full_name": "Csrfvictim"
+  },
+  "after_control_name": {
+   "email": "csrfvictim@example.com",
+   "full_name": "Legitimate Change"
+  },
+  "after_control_email": {
+   "email": "csrfvictim@example.com",
+   "full_name": "Legitimate Change"
+  },
+  "forged_request_changed_state": false
+ },
+ "verdict": "BLOCKED",
+ "notes": [
+  "Forged request without a token: HTTP 400 (name changed: False, email changed: False).",
+  "With the token the same name change is accepted: HTTP 200, full_name 'Csrfvictim' -> 'Legitimate Change'.",
+  "With the token, an email change without the current password is refused: Enter your current password to change your email address. (email still csrfvictim@example.com)."
+ ],
+ "build": "vuln",
+ "duration_s": 0.3,
+ "db_path": "/workspace/build/runs/vuln-A6/secureshop.db"
+}

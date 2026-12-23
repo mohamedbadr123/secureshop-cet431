@@ -1,0 +1,47 @@
+{
+ "script": "lab2_email_truncation",
+ "lab": "Lab 2.2",
+ "title": "Exceptional input: overlong email and username",
+ "target": "http://127.0.0.1:5000",
+ "database": "D:\\GAMES\\New folder\\SecureShop-Phase2-Admin-Reports (7)\\instance\\secureshop.db",
+ "mode": "running instance",
+ "generated_at": "2026-12-23T04:14:21",
+ "checks": [
+  {
+   "id": "E1",
+   "name": "overlong email accepted or truncated",
+   "verdict": "BLOCKED",
+   "detail": "rejected with HTTP 200; nothing stored",
+   "fix": "",
+   "payload": "email=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...",
+   "method": "POST",
+   "path": "/auth/register",
+   "status": 200
+  },
+  {
+   "id": "E2",
+   "name": "overlong username",
+   "verdict": "BLOCKED",
+   "detail": "rejected with HTTP 200 (field capped at 64)",
+   "fix": "",
+   "payload": "username=uuuuuuuuuuuuuuuuuuuu...",
+   "method": "POST",
+   "path": "/auth/register",
+   "status": 200
+  },
+  {
+   "id": "E3",
+   "name": "role granted from the email domain",
+   "verdict": "BLOCKED",
+   "detail": "account created with is_admin=0: the domain grants nothing",
+   "fix": "",
+   "payload": "email=domainuser@dontwannacry.com",
+   "method": "POST",
+   "path": "/auth/register",
+   "status": 302
+  }
+ ],
+ "summary": {
+  "BLOCKED": 3
+ }
+}

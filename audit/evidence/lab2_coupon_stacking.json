@@ -1,0 +1,58 @@
+{
+ "script": "lab2_coupon_stacking",
+ "lab": "Lab 2.1",
+ "title": "Coupon stacking and reuse",
+ "target": "http://127.0.0.1:5000",
+ "database": "D:\\GAMES\\New folder\\SecureShop-Phase2-Admin-Reports (7)\\instance\\secureshop.db",
+ "mode": "running instance",
+ "generated_at": "2026-12-23T04:13:52",
+ "checks": [
+  {
+   "id": "C1",
+   "name": "two different coupons stacked",
+   "verdict": "BLOCKED",
+   "detail": "one code at a time: $53.99 after SIGNUP30, then $18.00 after WELCOME10. The second is worth that much on its own (WELCOME10 alone is 10% of $179.98 = $18.00), so the first code was replaced, not added",
+   "fix": "",
+   "payload": "",
+   "method": "GET",
+   "path": "",
+   "status": null
+  },
+  {
+   "id": "C2",
+   "name": "discount recorded on the order",
+   "verdict": "BLOCKED",
+   "detail": "order #1 carries $18.00 of discount and one code, WELCOME10: WELCOME10 alone is 10% of $179.98 = $18.00",
+   "fix": "",
+   "payload": "",
+   "method": "GET",
+   "path": "",
+   "status": 200
+  },
+  {
+   "id": "C3",
+   "name": "reuse a coupon after it was spent",
+   "verdict": "BLOCKED",
+   "detail": "refused with \"You have already used this coupon.\"",
+   "fix": "",
+   "payload": "coupon_code=WELCOME10",
+   "method": "POST",
+   "path": "/checkout",
+   "status": 200
+  },
+  {
+   "id": "C4",
+   "name": "redemption rows for one coupon",
+   "verdict": "BLOCKED",
+   "detail": "1 redemption row for one order",
+   "fix": "",
+   "payload": "",
+   "method": "GET",
+   "path": "",
+   "status": null
+  }
+ ],
+ "summary": {
+  "BLOCKED": 4
+ }
+}

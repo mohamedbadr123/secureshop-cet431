@@ -1,0 +1,48 @@
+{
+ "script": "lab2_content_discovery",
+ "lab": "Lab 2.2",
+ "title": "Content discovery: hidden paths and backups",
+ "target": "http://127.0.0.1:5000",
+ "database": "/workspace/build/deliver/instance/secureshop.db",
+ "mode": "running instance",
+ "generated_at": "2026-12-23T04:06:21",
+ "checks": [
+  {
+   "id": "C1",
+   "name": "sensitive path reachable",
+   "verdict": "BLOCKED",
+   "detail": "none of 22 paths served a file or an admin page",
+   "fix": "",
+   "payload": "",
+   "method": "GET",
+   "path": "/admin, /admin/, /admin/users, /admin/coupons, /robots.txt, /sitemap.xml, ...",
+   "status": null
+  },
+  {
+   "id": "C2",
+   "name": "paths that answer without a session",
+   "verdict": "BLOCKED",
+   "detail": "3 paths redirect to the sign-in page instead of serving content: /admin/, /admin/users, /admin/coupons",
+   "fix": "",
+   "payload": "",
+   "method": "GET",
+   "path": "/admin/",
+   "status": null
+  },
+  {
+   "id": "C3",
+   "name": "what a discovery pass sees",
+   "verdict": "INFO",
+   "detail": "0 of 22 paths answered 200/401/403; the rest were 404",
+   "fix": "",
+   "payload": "",
+   "method": "GET",
+   "path": "/",
+   "status": null
+  }
+ ],
+ "summary": {
+  "BLOCKED": 2,
+  "INFO": 1
+ }
+}

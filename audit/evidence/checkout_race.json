@@ -1,0 +1,37 @@
+{
+ "script": "checkout_race",
+ "lab": "Report 1, A1",
+ "title": "Checkout race: one cart, many orders",
+ "target": "http://127.0.0.1:5000",
+ "database": "/workspace/build/deliver/instance/secureshop.db",
+ "mode": "running instance",
+ "generated_at": "2026-12-23T04:06:17",
+ "checks": [
+  {
+   "id": "Q1",
+   "name": "six checkout requests at once",
+   "verdict": "BLOCKED",
+   "detail": "1 order created, charged $239.96, stock 20 -> 16",
+   "fix": "",
+   "payload": "",
+   "method": "POST",
+   "path": "/checkout",
+   "status": null
+  },
+  {
+   "id": "Q2",
+   "name": "what the six requests returned",
+   "verdict": "INFO",
+   "detail": "status codes: 200, 200, 200, 200, 200, 200",
+   "fix": "",
+   "payload": "",
+   "method": "POST",
+   "path": "/checkout",
+   "status": null
+  }
+ ],
+ "summary": {
+  "BLOCKED": 1,
+  "INFO": 1
+ }
+}

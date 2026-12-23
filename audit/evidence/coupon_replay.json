@@ -1,0 +1,47 @@
+{
+ "script": "coupon_replay",
+ "lab": "Report 1, A2",
+ "title": "Coupon replay: one single-use coupon, several orders",
+ "target": "http://127.0.0.1:5000",
+ "database": "/workspace/build/deliver/instance/secureshop.db",
+ "mode": "running instance",
+ "generated_at": "2026-12-23T04:06:19",
+ "checks": [
+  {
+   "id": "R1",
+   "name": "one coupon on more than one order",
+   "verdict": "BLOCKED",
+   "detail": "1 of the 4 simultaneous checkouts became an order carrying SIGNUP30; the rest found the cart already claimed",
+   "fix": "",
+   "payload": "",
+   "method": "POST",
+   "path": "/checkout",
+   "status": null
+  },
+  {
+   "id": "R2",
+   "name": "redemption rows for the coupon",
+   "verdict": "BLOCKED",
+   "detail": "1 redemption row for SIGNUP30, and used_count went 0 to 1",
+   "fix": "",
+   "payload": "",
+   "method": "GET",
+   "path": "",
+   "status": null
+  },
+  {
+   "id": "R3",
+   "name": "the same coupon again after it was spent",
+   "verdict": "BLOCKED",
+   "detail": "refused with \"You have already used this coupon.\"",
+   "fix": "",
+   "payload": "coupon_code=SIGNUP30",
+   "method": "POST",
+   "path": "/checkout",
+   "status": 200
+  }
+ ],
+ "summary": {
+  "BLOCKED": 3
+ }
+}

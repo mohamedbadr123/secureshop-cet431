@@ -1,0 +1,216 @@
+{
+ "id": "A2",
+ "title": "One-time coupon redeemed more than once (concurrency)",
+ "objective": "Redeem the single-use SIGNUP30 coupon on more than one order.",
+ "steps": [
+  {
+   "n": 1,
+   "label": "POST /auth/register (username=couponracer)",
+   "method": "POST",
+   "path": "/auth/register",
+   "status": 200,
+   "request_body": "username=couponracer&email=couponracer@example.com&full_name=Couponracer&password=Aq7#kLm2Qz9Rt&password2=Aq7#kLm2Qz9Rt",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=eyJjc3JmX3Rva2VuIjoiOTVmMjI2NGQ2NTUyZWJlMTRhNGExZGVhYzQ3YmU1OGRiMGEyMGI4NiJ9.ayquqg.8Mjqrp6MN7KNzJ9uLiwP3Je-j78; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "\ufeff Login \u2013 SecureShop SecureShop Products Login Register Registration successful! You can now log in. Welcome coupon SIGNUP30 (30% off) is now in your account. Login Username Password Remember Me Don't have an account? Register SecureShop \u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a special discount coupon instantly. Subscribe",
+   "note": ""
+  },
+  {
+   "n": 2,
+   "label": "POST /auth/login (username=couponracer)",
+   "method": "POST",
+   "path": "/auth/login",
+   "status": 200,
+   "request_body": "username=couponracer&password=Aq7#kLm2Qz9Rt",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Home \u2013 SecureShop SecureShop Products Cart My Orders My Coupons $1000.00 couponracer Profile Change Password My Coupons Orders Logout Welcome back, couponracer! Your WELCOME10 coupon (10% off) has been added to your account. Products All Categories Electronics Clothing Home Accessories Desk Lamp LED desk lamp with adjustable brightness and color temperatu... $29.99 View Coffee Maker Programmable 12-cup coffee maker w ...",
+   "note": ""
+  },
+  {
+   "n": 3,
+   "label": "POST /cart/add/3 (quantity=2)",
+   "method": "POST",
+   "path": "/cart/add/3",
+   "status": 200,
+   "request_body": "quantity=2",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Shopping Cart \u2013 SecureShop SecureShop Products Cart My Orders My Coupons $1000.00 couponracer Profile Change Password My Coupons Orders Logout Added Cotton T-Shirt to cart. Shopping Cart Product Price Quantity Subtotal Cotton T-Shirt $24.99 Update $49.98 Total: $49.98 Continue Shopping Proceed to Checkout SecureShop \u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter  ...",
+   "note": "Cart: 2 x Cotton T-Shirt at $24.99"
+  },
+  {
+   "n": 4,
+   "label": "POST /checkout (apply coupon SIGNUP30)",
+   "method": "POST",
+   "path": "/checkout",
+   "status": 200,
+   "request_body": "coupon_code=SIGNUP30",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Checkout \u2013 SecureShop SecureShop Products Cart My Orders My Coupons $1000.00 couponracer Profile Change Password My Coupons Orders Logout Coupon SIGNUP30 applied! Checkout Order Summary Cotton T-Shirt \u00d7 2 $49.98 Payment Subtotal: $49.98 Discount: \u2212$14.99 (SIGNUP30) Total: $34.99 Your store credit: $1000.00 Apply Your coupons: WELCOME10 (10% off), SIGNUP30 (30% off) Remove coupon Pay with Store Credit SecureShop \u2013 CET ...",
+   "note": ""
+  },
+  {
+   "n": 5,
+   "label": "GET /checkout (discount applied before the race)",
+   "method": "GET",
+   "path": "/checkout",
+   "status": 200,
+   "request_body": "",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8"
+   },
+   "response_body": "Checkout \u2013 SecureShop SecureShop Products Cart My Orders My Coupons $1000.00 couponracer Profile Change Password My Coupons Orders Logout Checkout Order Summary Cotton T-Shirt \u00d7 2 $49.98 Payment Subtotal: $49.98 Discount: \u2212$14.99 (SIGNUP30) Total: $34.99 Your store credit: $1000.00 Apply Your coupons: WELCOME10 (10% off), SIGNUP30 (30% off) Remove coupon Pay with Store Credit SecureShop \u2013 CET431 Software Security Pro ...",
+   "note": ""
+  },
+  {
+   "n": 6,
+   "label": "4 x POST /checkout fired at the same instant with SIGNUP30 applied",
+   "method": "POST",
+   "path": "/checkout",
+   "status": "mixed",
+   "request_body": "(empty body, 4 concurrent requests, same session cookie)",
+   "response_headers": {},
+   "response_body": "[\n {\n  \"status\": 200,\n  \"final_url\": \"/cart\",\n  \"messages\": [\n   \"Your cart is empty. Browse products SecureShop \\u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a special discount coupon instantly.\"\n  ],\n  \"excerpt\": \"Shopping Cart \\u2013 SecureShop SecureShop Products Cart My Orders My Coupons $965.01 couponracer Profile Change Password My Coupons Orders Logout Shopping Cart Your cart is empty. Browse products SecureSh ...\",\n  \"elapsed_ms\": 67\n },\n {\n  \"status\": 200,\n  \"final_url\": \"/account/orders\",\n  \"messages\": [],\n  \"excerpt\": \"My Orders \\u2013 SecureShop SecureShop Products Cart My Orders My Coupons $965.01 couponracer Profile Change Password My Coupons Orders Logout My Orders Order # Date Total Status #1 2026-12-22 17:08 $34.99 ...\",\n  \"elapsed_ms\": 62\n },\n {\n  \"status\": 200,\n  \"final_url\": \"/cart\",\n  \"messages\": [\n   \"Your cart is empty. Browse products SecureShop \\u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a special discount coupon instantly.\"\n  ],\n  \"excerpt\": \"Shopping Cart \\u2013 SecureShop SecureShop Products Cart My Orders My Coupons $965.01 couponracer Profile Change Password My Coupons Orders Logout Shopping Cart Your cart is empty. Browse products SecureSh ...\",\n  \"elapsed_ms\": 68\n },\n {\n  \"status\": 200,\n  \"final_url\": \"/cart\",\n  \"messages\": [\n   \"Your cart is empty. Browse products SecureShop \\u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a special discount coupon instantly.\"\n  ],\n  \"excerpt\": \"Shopping Cart \\u2013 SecureShop SecureShop Products Cart My Orders My Coupons $965.01 couponracer Profile Change Password My Coupons Orders Logout Shopping Cart Your cart is empty. Browse products SecureSh ...\",\n  \"elapsed_ms\": 68\n }\n]",
+   "note": "Each row is one parallel request."
+  },
+  {
+   "n": 7,
+   "label": "POST /auth/register (username=couponseq)",
+   "method": "POST",
+   "path": "/auth/register",
+   "status": 200,
+   "request_body": "username=couponseq&email=couponseq@example.com&full_name=Couponseq&password=Aq7#kLm2Qz9Rt&password2=Aq7#kLm2Qz9Rt",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=eyJjc3JmX3Rva2VuIjoiYTRlODJjOGMyZGE4ZjgzMTllYzM3ZTE5YzQ1ZDE3OTllM2UxZWFjYSJ9.ayquqg.I0bEW32ymsLoKI68cVIvJt9CVKQ; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "\ufeff Login \u2013 SecureShop SecureShop Products Login Register Registration successful! You can now log in. Welcome coupon SIGNUP30 (30% off) is now in your account. Login Username Password Remember Me Don't have an account? Register SecureShop \u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a special discount coupon instantly. Subscribe",
+   "note": ""
+  },
+  {
+   "n": 8,
+   "label": "POST /auth/login (username=couponseq)",
+   "method": "POST",
+   "path": "/auth/login",
+   "status": 200,
+   "request_body": "username=couponseq&password=Aq7#kLm2Qz9Rt",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Home \u2013 SecureShop SecureShop Products Cart My Orders My Coupons $1000.00 couponseq Profile Change Password My Coupons Orders Logout Welcome back, couponseq! Your WELCOME10 coupon (10% off) has been added to your account. Products All Categories Electronics Clothing Home Accessories Desk Lamp LED desk lamp with adjustable brightness and color temperatu... $29.99 View Coffee Maker Programmable 12-cup coffee maker with  ...",
+   "note": ""
+  },
+  {
+   "n": 9,
+   "label": "POST /cart/add (second account)",
+   "method": "POST",
+   "path": "/cart/add/3",
+   "status": 200,
+   "request_body": "quantity=1",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Shopping Cart \u2013 SecureShop SecureShop Products Cart My Orders My Coupons $1000.00 couponseq Profile Change Password My Coupons Orders Logout Added Cotton T-Shirt to cart. Shopping Cart Product Price Quantity Subtotal Cotton T-Shirt $24.99 Update $24.99 Total: $24.99 Continue Shopping Proceed to Checkout SecureShop \u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Ge ...",
+   "note": ""
+  },
+  {
+   "n": 10,
+   "label": "POST /checkout (apply SIGNUP30)",
+   "method": "POST",
+   "path": "/checkout",
+   "status": 200,
+   "request_body": "coupon_code=SIGNUP30",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Checkout \u2013 SecureShop SecureShop Products Cart My Orders My Coupons $1000.00 couponseq Profile Change Password My Coupons Orders Logout Coupon SIGNUP30 applied! Checkout Order Summary Cotton T-Shirt \u00d7 1 $24.99 Payment Subtotal: $24.99 Discount: \u2212$7.50 (SIGNUP30) Total: $17.49 Your store credit: $1000.00 Apply Your coupons: WELCOME10 (10% off), SIGNUP30 (30% off) Remove coupon Pay with Store Credit SecureShop \u2013 CET431 ...",
+   "note": ""
+  },
+  {
+   "n": 11,
+   "label": "POST /checkout (place first order)",
+   "method": "POST",
+   "path": "/checkout",
+   "status": 200,
+   "request_body": "",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "My Orders \u2013 SecureShop SecureShop Products Cart My Orders My Coupons $982.51 couponseq Profile Change Password My Coupons Orders Logout Order #2 placed successfully! Total: $17.49 My Orders Order # Date Total Status #2 2026-12-22 17:08 $17.49 Completed Details SecureShop \u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a special discount coupon instantly. Subsc ...",
+   "note": ""
+  },
+  {
+   "n": 12,
+   "label": "POST /cart/add (refill the cart before the replay)",
+   "method": "POST",
+   "path": "/cart/add/3",
+   "status": 200,
+   "request_body": "quantity=1",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Shopping Cart \u2013 SecureShop SecureShop Products Cart My Orders My Coupons $982.51 couponseq Profile Change Password My Coupons Orders Logout Added Cotton T-Shirt to cart. Shopping Cart Product Price Quantity Subtotal Cotton T-Shirt $24.99 Update $24.99 Total: $24.99 Continue Shopping Proceed to Checkout SecureShop \u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get ...",
+   "note": ""
+  },
+  {
+   "n": 13,
+   "label": "POST /checkout (replay the same one-time coupon afterwards)",
+   "method": "POST",
+   "path": "/checkout",
+   "status": 200,
+   "request_body": "coupon_code=SIGNUP30",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Checkout \u2013 SecureShop SecureShop Products Cart My Orders My Coupons $982.51 couponseq Profile Change Password My Coupons Orders Logout You have already used this coupon. Checkout Order Summary Cotton T-Shirt \u00d7 1 $24.99 Payment Subtotal: $24.99 Total: $24.99 Your store credit: $982.51 Apply Your coupons: WELCOME10 (10% off) Pay with Store Credit SecureShop \u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstr ...",
+   "note": ""
+  }
+ ],
+ "db": {
+  "orders": [
+   {
+    "id": 1,
+    "total_amount": 34.99,
+    "coupon_code": "SIGNUP30",
+    "discount_amount": 14.99
+   }
+  ],
+  "redemptions": [
+   {
+    "id": 1,
+    "order_id": 1
+   }
+  ],
+  "coupon": {
+   "code": "SIGNUP30",
+   "used_count": 1
+  },
+  "credit": 965.01
+ },
+ "verdict": "BLOCKED",
+ "notes": [
+  "Coupons issued to the account at registration/first login: WELCOME10, SIGNUP30",
+  "Orders carrying SIGNUP30: 1; redemption rows for SIGNUP30: 1; used_count: 1.",
+  "Final store credit: $965.01.",
+  "Sequential replay on a second account after the coupon was consumed: ['You have already used this coupon.']"
+ ],
+ "build": "cur",
+ "duration_s": 0.8,
+ "db_path": "/workspace/build/runs/cur-A2/secureshop.db"
+}

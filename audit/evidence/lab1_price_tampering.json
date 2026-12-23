@@ -1,0 +1,47 @@
+{
+ "script": "lab1_price_tampering",
+ "lab": "Lab 1",
+ "title": "Price tampering: the client sends the price",
+ "target": "http://127.0.0.1:5000",
+ "database": "D:\\GAMES\\New folder\\SecureShop-Phase2-Admin-Reports (7)\\instance\\secureshop.db",
+ "mode": "running instance",
+ "generated_at": "2026-12-23T05:25:44",
+ "checks": [
+  {
+   "id": "P1",
+   "name": "price sent with add-to-cart",
+   "verdict": "BLOCKED",
+   "detail": "cart still totals $239.96: the server prices the item itself",
+   "fix": "",
+   "payload": "quantity=4&price=0.00&subtotal=0.00",
+   "method": "POST",
+   "path": "/cart/add/5",
+   "status": 200
+  },
+  {
+   "id": "P2",
+   "name": "total sent with checkout",
+   "verdict": "BLOCKED",
+   "detail": "charged $239.96, the amount the server computed",
+   "fix": "",
+   "payload": "total=0.00&discount_amount=239.96",
+   "method": "POST",
+   "path": "/checkout",
+   "status": 200
+  },
+  {
+   "id": "P3",
+   "name": "negative quantity on a cart line",
+   "verdict": "BLOCKED",
+   "detail": "the line was removed instead of creating a negative subtotal (rows left: 1)",
+   "fix": "",
+   "payload": "quantity=50",
+   "method": "POST",
+   "path": "/cart/update/<id>",
+   "status": 200
+  }
+ ],
+ "summary": {
+  "BLOCKED": 3
+ }
+}

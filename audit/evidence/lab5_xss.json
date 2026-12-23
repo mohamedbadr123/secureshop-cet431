@@ -1,0 +1,47 @@
+{
+ "script": "lab5_xss",
+ "lab": "Lab 5",
+ "title": "XSS: reflected in search, stored in profile and product",
+ "target": "http://127.0.0.1:5000",
+ "database": "D:\\GAMES\\New folder\\SecureShop-Phase2-Admin-Reports (7)\\instance\\secureshop.db",
+ "mode": "running instance",
+ "generated_at": "2026-12-23T04:15:52",
+ "checks": [
+  {
+   "id": "X1",
+   "name": "reflected XSS in the search box",
+   "verdict": "BLOCKED",
+   "detail": "the payload came back escaped as text",
+   "fix": "",
+   "payload": "<script>alert(1)</script>",
+   "method": "GET",
+   "path": "/?q=",
+   "status": 404
+  },
+  {
+   "id": "X2",
+   "name": "stored XSS in the profile name",
+   "verdict": "BLOCKED",
+   "detail": "the saved name renders as escaped text",
+   "fix": "",
+   "payload": "full_name=<script>alert(1)</script>",
+   "method": "POST",
+   "path": "/account/profile",
+   "status": 200
+  },
+  {
+   "id": "X3",
+   "name": "stored XSS in a product name",
+   "verdict": "BLOCKED",
+   "detail": "the product page renders the name as escaped text",
+   "fix": "",
+   "payload": "name=<script>alert(1)</script>",
+   "method": "POST",
+   "path": "/admin/products/new",
+   "status": 200
+  }
+ ],
+ "summary": {
+  "BLOCKED": 3
+ }
+}

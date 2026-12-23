@@ -1,0 +1,48 @@
+{
+ "script": "coupon_oracle",
+ "lab": "Report 1, A5",
+ "title": "Coupon oracle: which codes exist",
+ "target": "http://127.0.0.1:5000",
+ "database": "/workspace/build/deliver/instance/secureshop.db",
+ "mode": "running instance",
+ "generated_at": "2026-12-23T04:06:18",
+ "checks": [
+  {
+   "id": "O1",
+   "name": "the form tells a real code from a missing one",
+   "verdict": "BLOCKED",
+   "detail": "both rejections answered the same thing: 'That coupon code is not valid for this account.'",
+   "fix": "",
+   "payload": "coupon_code=ZZZZZZ then VIP50",
+   "method": "POST",
+   "path": "/checkout",
+   "status": null
+  },
+  {
+   "id": "O2",
+   "name": "the status code gives nothing away",
+   "verdict": "BLOCKED",
+   "detail": "both answered HTTP 200",
+   "fix": "",
+   "payload": "",
+   "method": "POST",
+   "path": "/checkout",
+   "status": null
+  },
+  {
+   "id": "O3",
+   "name": "the control: a code the account holds",
+   "verdict": "INFO",
+   "detail": "the form accepted SIGNUP30, so the rejections above are not a broken coupon form",
+   "fix": "",
+   "payload": "",
+   "method": "POST",
+   "path": "/checkout",
+   "status": null
+  }
+ ],
+ "summary": {
+  "BLOCKED": 2,
+  "INFO": 1
+ }
+}

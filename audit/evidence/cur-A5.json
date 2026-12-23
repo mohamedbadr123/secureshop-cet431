@@ -1,0 +1,131 @@
+{
+ "id": "A5",
+ "title": "Coupon form as an oracle for valid and issued codes",
+ "objective": "Tell a code that does not exist from one that exists but was never issued to this account.",
+ "steps": [
+  {
+   "n": 1,
+   "label": "POST /auth/register (username=oracleuser)",
+   "method": "POST",
+   "path": "/auth/register",
+   "status": 200,
+   "request_body": "username=oracleuser&email=oracleuser@example.com&full_name=Oracleuser&password=Aq7#kLm2Qz9Rt&password2=Aq7#kLm2Qz9Rt",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=eyJjc3JmX3Rva2VuIjoiNGVmYThmMTFkYTI0OGY4ZDk0YTk4YjNlYTZmNmQ1YTVkMTg3OGViOCJ9.ayqurg.MpgcFZNemQWeuSZhy8ZOSlhT_uE; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "\ufeff Login \u2013 SecureShop SecureShop Products Login Register Registration successful! You can now log in. Welcome coupon SIGNUP30 (30% off) is now in your account. Login Username Password Remember Me Don't have an account? Register SecureShop \u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a special discount coupon instantly. Subscribe",
+   "note": ""
+  },
+  {
+   "n": 2,
+   "label": "POST /auth/login (username=oracleuser)",
+   "method": "POST",
+   "path": "/auth/login",
+   "status": 200,
+   "request_body": "username=oracleuser&password=Aq7#kLm2Qz9Rt",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Home \u2013 SecureShop SecureShop Products Cart My Orders My Coupons $1000.00 oracleuser Profile Change Password My Coupons Orders Logout Welcome back, oracleuser! Your WELCOME10 coupon (10% off) has been added to your account. Products All Categories Electronics Clothing Home Accessories Bluetooth Speaker Portable waterproof speaker with deep bass. $39.99 View Desk Lamp LED desk lamp with adjustable brightness and color  ...",
+   "note": ""
+  },
+  {
+   "n": 3,
+   "label": "POST /cart/add (prepare cart)",
+   "method": "POST",
+   "path": "/cart/add/6",
+   "status": 200,
+   "request_body": "quantity=1",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Shopping Cart \u2013 SecureShop SecureShop Products Cart My Orders My Coupons $1000.00 oracleuser Profile Change Password My Coupons Orders Logout Added Backpack to cart. Shopping Cart Product Price Quantity Subtotal Backpack $45.00 Update $45.00 Total: $45.00 Continue Shopping Proceed to Checkout SecureShop \u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a special ...",
+   "note": ""
+  },
+  {
+   "n": 4,
+   "label": "POST /checkout (coupon_code=ZZZZZZ)",
+   "method": "POST",
+   "path": "/checkout",
+   "status": 200,
+   "request_body": "coupon_code=ZZZZZZ",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Checkout \u2013 SecureShop SecureShop Products Cart My Orders My Coupons $1000.00 oracleuser Profile Change Password My Coupons Orders Logout That coupon code is not valid for this account. Checkout Order Summary Backpack \u00d7 1 $45.00 Payment Subtotal: $45.00 Total: $45.00 Your store credit: $1000.00 Apply Your coupons: WELCOME10 (10% off), SIGNUP30 (30% off) Pay with Store Credit SecureShop \u2013 CET431 Software Security Proje ...",
+   "note": "Probe: code that does not exist"
+  },
+  {
+   "n": 5,
+   "label": "POST /checkout (coupon_code=VIP50)",
+   "method": "POST",
+   "path": "/checkout",
+   "status": 200,
+   "request_body": "coupon_code=VIP50",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Checkout \u2013 SecureShop SecureShop Products Cart My Orders My Coupons $1000.00 oracleuser Profile Change Password My Coupons Orders Logout That coupon code is not valid for this account. Checkout Order Summary Backpack \u00d7 1 $45.00 Payment Subtotal: $45.00 Total: $45.00 Your store credit: $1000.00 Apply Your coupons: WELCOME10 (10% off), SIGNUP30 (30% off) Pay with Store Credit SecureShop \u2013 CET431 Software Security Proje ...",
+   "note": "Probe: code that exists but was not issued to this account"
+  },
+  {
+   "n": 6,
+   "label": "POST /checkout (coupon_code=SIGNUP30)",
+   "method": "POST",
+   "path": "/checkout",
+   "status": 200,
+   "request_body": "coupon_code=SIGNUP30",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Checkout \u2013 SecureShop SecureShop Products Cart My Orders My Coupons $1000.00 oracleuser Profile Change Password My Coupons Orders Logout Coupon SIGNUP30 applied! Checkout Order Summary Backpack \u00d7 1 $45.00 Payment Subtotal: $45.00 Discount: \u2212$13.50 (SIGNUP30) Total: $31.50 Your store credit: $1000.00 Apply Your coupons: WELCOME10 (10% off), SIGNUP30 (30% off) Remove coupon Pay with Store Credit SecureShop \u2013 CET431 Sof ...",
+   "note": "Probe: code this account does hold"
+  }
+ ],
+ "db": {
+  "probes": [
+   {
+    "code": "ZZZZZZ",
+    "meaning": "code that does not exist",
+    "status": 200,
+    "messages": [
+     "That coupon code is not valid for this account."
+    ]
+   },
+   {
+    "code": "VIP50",
+    "meaning": "code that exists but was not issued to this account",
+    "status": 200,
+    "messages": [
+     "That coupon code is not valid for this account."
+    ]
+   },
+   {
+    "code": "SIGNUP30",
+    "meaning": "code this account does hold",
+    "status": 200,
+    "messages": [
+     "Coupon SIGNUP30 applied!"
+    ]
+   }
+  ],
+  "distinct_responses": 1
+ },
+ "verdict": "BLOCKED",
+ "notes": [
+  "A private promo code VIP50 exists (admin-created, not issued to this account).",
+  "Distinct responses across the two indistinguishable cases: 1",
+  "  ZZZZZZ (code that does not exist) -> 'That coupon code is not valid for this account.'",
+  "  VIP50 (code that exists but was not issued to this account) -> 'That coupon code is not valid for this account.'",
+  "  SIGNUP30 (code this account does hold) -> 'Coupon SIGNUP30 applied!'"
+ ],
+ "build": "cur",
+ "duration_s": 0.4,
+ "db_path": "/workspace/build/runs/cur-A5/secureshop.db"
+}

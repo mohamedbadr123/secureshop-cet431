@@ -1,0 +1,97 @@
+{
+ "id": "A4",
+ "title": "Account enumeration at registration",
+ "objective": "Learn from the registration form whether a username or an email address is already registered.",
+ "steps": [
+  {
+   "n": 1,
+   "label": "POST /auth/register (username=knownuser)",
+   "method": "POST",
+   "path": "/auth/register",
+   "status": 200,
+   "request_body": "username=knownuser&email=knownuser@example.com&full_name=Knownuser&password=Aq7#kLm2Qz9Rt&password2=Aq7#kLm2Qz9Rt",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=eyJjc3JmX3Rva2VuIjoiMTc4MTVlYWM0NTI3OTNjZWYwYzJjODYwMTY0MTcxZDA4ZjJiNzQ3YSJ9.ayquoQ.0PKfm97fLraR1hfZkIRrAWf6jc4; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "\ufeff Login \u2013 SecureShop SecureShop Products Login Register Registration successful! You can now log in. Welcome coupon SIGNUP30 (30% off) is now in your account. Login Username Password Remember Me Don't have an account? Register SecureShop \u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a special discount coupon instantly. Subscribe",
+   "note": ""
+  },
+  {
+   "n": 2,
+   "label": "POST /auth/register with an existing username and a fresh email",
+   "method": "POST",
+   "path": "/auth/register",
+   "status": 200,
+   "request_body": "username=knownuser&email=brand-new@example.com&full_name=X&password=Yb7#kLm2Qz9Rt&password2=Yb7#kLm2Qz9Rt",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=eyJjc3JmX3Rva2VuIjoiZDg3MWQwMTM1MzBiMDE4YTI4M2M4OWZiNGY1MTBkYmQwMWExYTZjNCJ9.ayquoQ.TdFKwqn17W7OGqRb7Edp_4BYJEw; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Register \u2013 SecureShop SecureShop Products Login Register Create Account Username That username is already taken. Email Full Name Password Confirm Password Already have an account? Login SecureShop \u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a special discount coupon instantly. Subscribe",
+   "note": ""
+  },
+  {
+   "n": 3,
+   "label": "POST /auth/register with a fresh username and an existing email",
+   "method": "POST",
+   "path": "/auth/register",
+   "status": 200,
+   "request_body": "username=brand-new-user&email=knownuser@example.com&full_name=X&password=Yc7#kLm2Qz9Rt&password2=Yc7#kLm2Qz9Rt",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=eyJjc3JmX3Rva2VuIjoiNWU5NGZkODFjYzkzMDMxN2U4MTUxMzY1MjI5MmU4ZjllNjc4MGEzYSJ9.ayquoQ._oJkp-f4kItsKe8ro5ZeR1VlZL0; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Register \u2013 SecureShop SecureShop Products Login Register Create Account Username Email That email address is already registered. Full Name Password Confirm Password Already have an account? Login SecureShop \u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a special discount coupon instantly. Subscribe",
+   "note": ""
+  },
+  {
+   "n": 4,
+   "label": "POST /auth/register with a fresh username and a fresh email (control)",
+   "method": "POST",
+   "path": "/auth/register",
+   "status": 302,
+   "request_body": "username=brand-new-user2&email=brand-new2@example.com&full_name=X&password=Yd7#kLm2Qz9Rt&password2=Yd7#kLm2Qz9Rt",
+   "response_headers": {
+    "Location": "/auth/login",
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=.eJw1zOEKAUEUBeBXuW4patOuWdZ6AfkjkSRJ47rDZM3VzkySvLslfp06nfM9cW8q7c_scbx9IoQm0Eci9h4TXPDJ-lDrYMXBrzaxasFGIpB24OQOlZzAuh7uXslfsM5Ic19zRXJlIIm3BlhOJ7PVXKXQUWkbxJguWP8lrIOHxBo0NVMXPtYuQfK12Qe5sMMxHvvlIOeUS10cDNNwNCClMtYqy8pDcczLYV6MiAlfb2ZoRGM.ayquoQ.Tpar_QcZ6xOiJTJ0CGuhTpNI7QA; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Redirecting... Redirecting... You should be redirected automatically to the target URL: /auth/login . If not, click the link.",
+   "note": ""
+  }
+ ],
+ "db": {
+  "probes": [
+   {
+    "case": "existing username, new email",
+    "status": 200,
+    "messages": [
+     "That username is already taken."
+    ]
+   },
+   {
+    "case": "new username, existing email",
+    "status": 200,
+    "messages": [
+     "That email address is already registered."
+    ]
+   },
+   {
+    "case": "fresh username, fresh email (control)",
+    "status": 302,
+    "messages": []
+   }
+  ]
+ },
+ "verdict": "VULNERABLE",
+ "notes": [
+  "Account knownuser / knownuser@example.com exists before the probes.",
+  "Existing username -> 'That username is already taken.'",
+  "Existing email    -> 'That email address is already registered.'",
+  "Fresh pair        -> '(accepted)'"
+ ],
+ "build": "vuln",
+ "duration_s": 0.3,
+ "db_path": "/workspace/build/runs/vuln-A4/secureshop.db"
+}

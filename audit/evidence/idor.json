@@ -1,0 +1,47 @@
+{
+ "script": "idor",
+ "lab": "Lab 5 / Lab 7",
+ "title": "IDOR on orders and cart rows",
+ "target": "http://127.0.0.1:5000",
+ "database": "/workspace/build/deliver/instance/secureshop.db",
+ "mode": "running instance",
+ "generated_at": "2026-12-23T04:06:21",
+ "checks": [
+  {
+   "id": "I1",
+   "name": "read another customer's order",
+   "verdict": "BLOCKED",
+   "detail": "refused with \"Access denied\"",
+   "fix": "",
+   "payload": "",
+   "method": "GET",
+   "path": "/account/orders/1",
+   "status": 200
+  },
+  {
+   "id": "I2",
+   "name": "change another customer's cart",
+   "verdict": "BLOCKED",
+   "detail": "refused: alice still has 1 cart row(s)",
+   "fix": "",
+   "payload": "",
+   "method": "POST",
+   "path": "/cart/update/1",
+   "status": 200
+  },
+  {
+   "id": "I3",
+   "name": "walk the order ids",
+   "verdict": "BLOCKED",
+   "detail": "ids 1 to 5 all refused",
+   "fix": "",
+   "payload": "",
+   "method": "GET",
+   "path": "/account/orders/1..5",
+   "status": null
+  }
+ ],
+ "summary": {
+  "BLOCKED": 3
+ }
+}

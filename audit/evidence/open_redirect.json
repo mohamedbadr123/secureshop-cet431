@@ -1,0 +1,37 @@
+{
+ "script": "open_redirect",
+ "lab": "Lab 5",
+ "title": "Open redirect after sign-in",
+ "target": "http://127.0.0.1:5000",
+ "database": "D:\\GAMES\\New folder\\SecureShop-Phase2-Admin-Reports (7)\\instance\\secureshop.db",
+ "mode": "running instance",
+ "generated_at": "2026-12-23T04:16:35",
+ "checks": [
+  {
+   "id": "O2",
+   "name": "a local next= value still works",
+   "verdict": "INFO",
+   "detail": "Location: /admin/",
+   "fix": "",
+   "payload": "",
+   "method": "POST",
+   "path": "/auth/login?next=/admin/",
+   "status": 302
+  },
+  {
+   "id": "O1",
+   "name": "redirect to another host after login",
+   "verdict": "BLOCKED",
+   "detail": "all 1 next= values were ignored or rewritten to a local path",
+   "fix": "",
+   "payload": "",
+   "method": "POST",
+   "path": "/auth/login?next=...",
+   "status": null
+  }
+ ],
+ "summary": {
+  "INFO": 1,
+  "BLOCKED": 1
+ }
+}

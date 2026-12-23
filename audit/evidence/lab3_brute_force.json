@@ -1,0 +1,47 @@
+{
+ "script": "lab3_brute_force",
+ "lab": "Lab 3.1",
+ "title": "Brute force on sign-in and the 2FA code",
+ "target": "http://127.0.0.1:5000",
+ "database": "/workspace/build/deliver/instance/secureshop.db",
+ "mode": "running instance",
+ "generated_at": "2026-12-23T04:06:28",
+ "checks": [
+  {
+   "id": "B1",
+   "name": "brute force the sign-in form",
+   "verdict": "BLOCKED",
+   "detail": "answered 4 attempts, then 429 for the rest",
+   "fix": "",
+   "payload": "",
+   "method": "POST",
+   "path": "/auth/login",
+   "status": null
+  },
+  {
+   "id": "B2",
+   "name": "a 2FA endpoint to brute force",
+   "verdict": "BLOCKED",
+   "detail": "no 2FA endpoint exists, so there is no code to walk from 0000 to 9999",
+   "fix": "",
+   "payload": "",
+   "method": "GET",
+   "path": "/auth/2fa, /auth/verify, /verify, /auth/code, /mfa",
+   "status": null
+  },
+  {
+   "id": "B3",
+   "name": "the correct password after the loop",
+   "verdict": "BLOCKED",
+   "detail": "still 429: the block covers the right password too",
+   "fix": "",
+   "payload": "",
+   "method": "POST",
+   "path": "/auth/login",
+   "status": 429
+  }
+ ],
+ "summary": {
+  "BLOCKED": 3
+ }
+}

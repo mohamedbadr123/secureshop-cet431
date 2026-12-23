@@ -1,0 +1,47 @@
+{
+ "script": "account_enumeration",
+ "lab": "Report 1, A4",
+ "title": "Account enumeration at registration and sign-in",
+ "target": "http://127.0.0.1:5000",
+ "database": "D:\\GAMES\\New folder\\SecureShop-Phase2-Admin-Reports (7)\\instance\\secureshop.db",
+ "mode": "running instance",
+ "generated_at": "2026-12-23T04:46:30",
+ "checks": [
+  {
+   "id": "N1",
+   "name": "registration says which field collided",
+   "verdict": "BLOCKED",
+   "detail": "both collisions answer 'That username or email is already registered. Try another.'",
+   "fix": "",
+   "payload": "username=knownuser_4791a7",
+   "method": "POST",
+   "path": "/auth/register",
+   "status": 200
+  },
+  {
+   "id": "N2",
+   "name": "the control: a fresh pair is accepted",
+   "verdict": "BLOCKED",
+   "detail": "HTTP 302 for a username and email that were free",
+   "fix": "",
+   "payload": "",
+   "method": "POST",
+   "path": "/auth/register",
+   "status": 302
+  },
+  {
+   "id": "N3",
+   "name": "sign-in differs for a missing account",
+   "verdict": "BLOCKED",
+   "detail": "both answer HTTP 302 with the same message",
+   "fix": "",
+   "payload": "",
+   "method": "POST",
+   "path": "/auth/login",
+   "status": 302
+  }
+ ],
+ "summary": {
+  "BLOCKED": 3
+ }
+}

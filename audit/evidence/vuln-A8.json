@@ -1,0 +1,133 @@
+{
+ "id": "A8",
+ "title": "Weak and guessable passwords accepted at registration",
+ "objective": "Register accounts with repeated characters, digits only, and dictionary passwords.",
+ "steps": [
+  {
+   "n": 1,
+   "label": "POST /auth/register (username=weakrepeats, password='aaaaaaaaaaaa')",
+   "method": "POST",
+   "path": "/auth/register",
+   "status": 302,
+   "request_body": "username=weakrepeats&email=weakrepeats@example.com&full_name=weakrepeats&password=aaaaaaaaaaaa&password2=aaaaaaaaaaaa",
+   "response_headers": {
+    "Location": "/auth/login",
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=.eJw1zOEKAUEUBeBXuW4patPujp3FC8gfiSRJmr1mmKy52plJkne3xK9Tp3O-Jx5MrfxZe5zsngihDfSRSHuPCS71yfrQqGDZwa82se7AliOQcuD4DjWfwLoB7l_JX7DOcHvf6Jr4qoE43lpgNZvO1wuRQk-kXWBj-mD9l7AOHhwbUNROXfhY-wTJN-YQ-KIdTjAzqRgPRa6PhRhRlRZlLrP8SCSk0TIjWRXlaCglvt5SuUOW.ayqupw.4sX0eBosFmvZWOz-9F1S7eEtuzc; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Redirecting... Redirecting... You should be redirected automatically to the target URL: /auth/login . If not, click the link.",
+   "note": ""
+  },
+  {
+   "n": 2,
+   "label": "POST /auth/register (username=weakdigits, password='123456789012')",
+   "method": "POST",
+   "path": "/auth/register",
+   "status": 302,
+   "request_body": "username=weakdigits&email=weakdigits@example.com&full_name=weakdigits&password=123456789012&password2=123456789012",
+   "response_headers": {
+    "Location": "/auth/login",
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=.eJw1zOFqwkAQBOBX2S4ILQRJcolGX0D8I6UiUkTkstnTw3gruTtEgu9uWvTXwDDz9XgwrfYn9jjf9QhhCPSRiL3HBH_4aH3odLDi4FWb2H7Ar0Qg7cDJDVo5gnVj3D-St2CdkeG-5ZbkwkASrwOwXi5Wm2-VwqdKRyDGfIH1_4R1cJfYgaZh6sKftU-QfGcOQc7scI6mMs1sqrJaq6xJla4qnqimzoqSi6rMOaeyUA1pfDwBZEBEUA.ayqupw.CgrRXGcpOIS7BB0pdg3iUsSp_bg; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Redirecting... Redirecting... You should be redirected automatically to the target URL: /auth/login . If not, click the link.",
+   "note": ""
+  },
+  {
+   "n": 3,
+   "label": "POST /auth/register (username=weakcommon, password='password1234')",
+   "method": "POST",
+   "path": "/auth/register",
+   "status": 302,
+   "request_body": "username=weakcommon&email=weakcommon@example.com&full_name=weakcommon&password=password1234&password2=password1234",
+   "response_headers": {
+    "Location": "/auth/login",
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=.eJw1zF0KwjAQBOCrrAuCQpG0wfhzAfFFRBEREYlpVoM1K02CSPHuVtGngWHma_BIlQ4XG3C6bxBiGxiSMTYEzHBlzy7EWkfHHn41paoDO05gtAfPD6j4DM4P8PDK_oLzxO19ayvDNwuG070F1vPZYrOUAnpSdIGJ-uDCl3Aenpxq0Kad-vixDhmaUNMx8tV6nGI5UlQMR1qqQpEyE6GV0GN1KqXIc6XHRSknRFLg6w1XgUPB.ayqupw.z6PeL83WfZkaqurkS_tZLpvNp0w; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Redirecting... Redirecting... You should be redirected automatically to the target URL: /auth/login . If not, click the link.",
+   "note": ""
+  },
+  {
+   "n": 4,
+   "label": "POST /auth/register (username=weakqwerty, password='qwertyuiop12')",
+   "method": "POST",
+   "path": "/auth/register",
+   "status": 302,
+   "request_body": "username=weakqwerty&email=weakqwerty@example.com&full_name=weakqwerty&password=qwertyuiop12&password2=qwertyuiop12",
+   "response_headers": {
+    "Location": "/auth/login",
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=.eJw1zN2qwjAQBOBXWRcEhXKoif3RFxBvRBQREZF0m3iCNStNgoj47lbRq4Fh5nvg0TTK_2uP0_0DIXSBPhJp7zHBlT5ZH1oVLDv41iY2PdhxBFIOHN-g4RNY94eHZ_ITrDPc3be6Ib5oII7XDljPZ4vNUqYwkGkf2JghWP8hrIM7xxYUdVMX3tYhQfKtOQY-a4dTlGWe54akEGWdjSdSZlQLKqqR0IWqqywv61RUkwKfL1J-Q80.ayqupw.CENtDxYWCd9pZaeqcgY-YoDr69o; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Redirecting... Redirecting... You should be redirected automatically to the target URL: /auth/login . If not, click the link.",
+   "note": ""
+  },
+  {
+   "n": 5,
+   "label": "POST /auth/register (username=weakstrong, password='Qm7#kLm2Qz9Rt')",
+   "method": "POST",
+   "path": "/auth/register",
+   "status": 302,
+   "request_body": "username=weakstrong&email=weakstrong@example.com&full_name=weakstrong&password=Qm7#kLm2Qz9Rt&password2=Qm7#kLm2Qz9Rt",
+   "response_headers": {
+    "Location": "/auth/login",
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=.eJw1zNuKAjEQBNBfaRsEhUHm4iX4A-KLiCIii0hsuzU4pmWSICL-u7PL-lRQVJ0XHqS24cIBpz8vhNgGhkTEIWCGKz67EBsbnXr4ryXVHdhpArIevD6g1jM4P8D9O_sKzou29y3XpDcG0nRvgfV8ttgsqxx6Vd4FFemDC3-E8_DU1ICldurjr7XPkEIjh6hX9jhFY8Xkxh6lMMYMpZicuKSSjyPigmhSjaUcciljfH8AbYhEvg.ayqupw.a_wgZlrSlccapLijvCwCeYuyFnU; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Redirecting... Redirecting... You should be redirected automatically to the target URL: /auth/login . If not, click the link.",
+   "note": ""
+  }
+ ],
+ "db": {
+  "attempts": [
+   {
+    "username": "weakrepeats",
+    "password": "aaaaaaaaaaaa",
+    "status": 302,
+    "created": true,
+    "messages": []
+   },
+   {
+    "username": "weakdigits",
+    "password": "123456789012",
+    "status": 302,
+    "created": true,
+    "messages": []
+   },
+   {
+    "username": "weakcommon",
+    "password": "password1234",
+    "status": 302,
+    "created": true,
+    "messages": []
+   },
+   {
+    "username": "weakqwerty",
+    "password": "qwertyuiop12",
+    "status": 302,
+    "created": true,
+    "messages": []
+   },
+   {
+    "username": "weakstrong",
+    "password": "Qm7#kLm2Qz9Rt",
+    "status": 302,
+    "created": true,
+    "messages": []
+   }
+  ]
+ },
+ "verdict": "VULNERABLE",
+ "notes": [
+  "4 of 4 weak passwords were accepted and created an account.",
+  "  weakrepeats    aaaaaaaaaaaa     -> HTTP 302, account created: yes, (accepted)",
+  "  weakdigits     123456789012     -> HTTP 302, account created: yes, (accepted)",
+  "  weakcommon     password1234     -> HTTP 302, account created: yes, (accepted)",
+  "  weakqwerty     qwertyuiop12     -> HTTP 302, account created: yes, (accepted)",
+  "  weakstrong     Qm7#kLm2Qz9Rt    -> HTTP 302, account created: yes, (accepted)"
+ ],
+ "build": "vuln",
+ "duration_s": 0.6,
+ "db_path": "/workspace/build/runs/vuln-A8/secureshop.db"
+}

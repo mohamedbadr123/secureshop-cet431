@@ -1,0 +1,137 @@
+{
+ "id": "A8",
+ "title": "Weak and guessable passwords accepted at registration",
+ "objective": "Register accounts with repeated characters, digits only, and dictionary passwords.",
+ "steps": [
+  {
+   "n": 1,
+   "label": "POST /auth/register (username=weakrepeats, password='aaaaaaaaaaaa')",
+   "method": "POST",
+   "path": "/auth/register",
+   "status": 200,
+   "request_body": "username=weakrepeats&email=weakrepeats@example.com&full_name=weakrepeats&password=aaaaaaaaaaaa&password2=aaaaaaaaaaaa",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=eyJjc3JmX3Rva2VuIjoiZTUwZTllZWRmODQ2NzdiZTc4YzgxMTdkZTY2YjBkY2ZhYzkwNDdmMiJ9.ayqusw.lj1r-OYYkDT8TlcXIMtFQk2GZFs; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Register \u2013 SecureShop SecureShop Products Login Register Create Account Username Email Full Name Password That password is too common. Choose something unique. Use at least three of: lowercase letters, uppercase letters, digits, symbols. Password repeats too few distinct characters. Confirm Password Already have an account? Login SecureShop \u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Sub ...",
+   "note": ""
+  },
+  {
+   "n": 2,
+   "label": "POST /auth/register (username=weakdigits, password='123456789012')",
+   "method": "POST",
+   "path": "/auth/register",
+   "status": 200,
+   "request_body": "username=weakdigits&email=weakdigits@example.com&full_name=weakdigits&password=123456789012&password2=123456789012",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=eyJjc3JmX3Rva2VuIjoiMDMxYTJhNGJjM2Q4Mjc0Yjc2ZGU0OWRiMjJjM2ExNWZhYzE1YjU5NiJ9.ayqusw.ZKQnWattGMKY6jqoorOHYFy1pWc; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Register \u2013 SecureShop SecureShop Products Login Register Create Account Username Email Full Name Password That password is too common. Choose something unique. Avoid dictionary words and number sequences such as \"password\" or \"123456\". Use at least three of: lowercase letters, uppercase letters, digits, symbols. Confirm Password Already have an account? Login SecureShop \u2013 CET431 Software Security Project (Phase 2) |  ...",
+   "note": ""
+  },
+  {
+   "n": 3,
+   "label": "POST /auth/register (username=weakcommon, password='password1234')",
+   "method": "POST",
+   "path": "/auth/register",
+   "status": 200,
+   "request_body": "username=weakcommon&email=weakcommon@example.com&full_name=weakcommon&password=password1234&password2=password1234",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=eyJjc3JmX3Rva2VuIjoiZTMwNmZmNzY2MGNlYzc1NzlkZjFiMWE1Y2EzMTQxNTM0ZWZjNjdiNCJ9.ayqusw.WN-UGS6osIHbsoVxSwYbL_RB4kI; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Register \u2013 SecureShop SecureShop Products Login Register Create Account Username Email Full Name Password That password is too common. Choose something unique. Avoid dictionary words and number sequences such as \"password\" or \"123456\". Use at least three of: lowercase letters, uppercase letters, digits, symbols. Confirm Password Already have an account? Login SecureShop \u2013 CET431 Software Security Project (Phase 2) |  ...",
+   "note": ""
+  },
+  {
+   "n": 4,
+   "label": "POST /auth/register (username=weakqwerty, password='qwertyuiop12')",
+   "method": "POST",
+   "path": "/auth/register",
+   "status": 200,
+   "request_body": "username=weakqwerty&email=weakqwerty@example.com&full_name=weakqwerty&password=qwertyuiop12&password2=qwertyuiop12",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=eyJjc3JmX3Rva2VuIjoiYzQ4M2QwODJlNzY5ODU0ZWM5MmFhM2M3MzNhMTljYmZjZTAxMTgxZiJ9.ayqusw.xmBDSnBzkvrmOFncgYX36_HOu7I; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Register \u2013 SecureShop SecureShop Products Login Register Create Account Username Email Full Name Password That password is too common. Choose something unique. Avoid dictionary words and number sequences such as \"password\" or \"123456\". Use at least three of: lowercase letters, uppercase letters, digits, symbols. Confirm Password Already have an account? Login SecureShop \u2013 CET431 Software Security Project (Phase 2) |  ...",
+   "note": ""
+  },
+  {
+   "n": 5,
+   "label": "POST /auth/register (username=weakstrong, password='Qm7#kLm2Qz9Rt')",
+   "method": "POST",
+   "path": "/auth/register",
+   "status": 302,
+   "request_body": "username=weakstrong&email=weakstrong@example.com&full_name=weakstrong&password=Qm7#kLm2Qz9Rt&password2=Qm7#kLm2Qz9Rt",
+   "response_headers": {
+    "Location": "/auth/login",
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=.eJw1zOEKAUEUBeBXuW4patOYXWbXC8gfiSRJmq4ZJmuudmaS5N0t8evU6ZzviQdb63A2ASe7J0JsA0MiMiFghktzciE2Ojr28Kttqjuw5QSkPXi-Q80ncH6A-1f2F5y33N43pia-GiBOtxZYzabz9SIX0MtFF9jaPrjwJZyHB6cGNLVTHz_WPkMKjT1EvhiPExS5LKQW43JYKKpKabSSlRyPVFUKTUedq4KGR2Xx9QZCc0Nm.ayqusw.Lyll0LCnzttZWrlU3WCwh1VKdXI; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Redirecting... Redirecting... You should be redirected automatically to the target URL: /auth/login . If not, click the link.",
+   "note": ""
+  }
+ ],
+ "db": {
+  "attempts": [
+   {
+    "username": "weakrepeats",
+    "password": "aaaaaaaaaaaa",
+    "status": 200,
+    "created": false,
+    "messages": [
+     "That password is too common. Choose something unique. Use at least three of: lowercase letters, uppercase letters, digits, symbols. Password repeats too few distinct characters."
+    ]
+   },
+   {
+    "username": "weakdigits",
+    "password": "123456789012",
+    "status": 200,
+    "created": false,
+    "messages": [
+     "That password is too common. Choose something unique. Avoid dictionary words and number sequences such as \"password\" or \"123456\". Use at least three of: lowercase letters, uppercase letters, digits, symbols."
+    ]
+   },
+   {
+    "username": "weakcommon",
+    "password": "password1234",
+    "status": 200,
+    "created": false,
+    "messages": [
+     "That password is too common. Choose something unique. Avoid dictionary words and number sequences such as \"password\" or \"123456\". Use at least three of: lowercase letters, uppercase letters, digits, symbols."
+    ]
+   },
+   {
+    "username": "weakqwerty",
+    "password": "qwertyuiop12",
+    "status": 200,
+    "created": false,
+    "messages": [
+     "That password is too common. Choose something unique. Avoid dictionary words and number sequences such as \"password\" or \"123456\". Use at least three of: lowercase letters, uppercase letters, digits, symbols."
+    ]
+   },
+   {
+    "username": "weakstrong",
+    "password": "Qm7#kLm2Qz9Rt",
+    "status": 302,
+    "created": true,
+    "messages": []
+   }
+  ]
+ },
+ "verdict": "BLOCKED",
+ "notes": [
+  "0 of 4 weak passwords were accepted and created an account.",
+  "  weakrepeats    aaaaaaaaaaaa     -> HTTP 200, account created: no, That password is too common. Choose something unique. Use at least three of: lowercase letters, uppercase letters, digits, symbols. Password repeats too few distinct characters.",
+  "  weakdigits     123456789012     -> HTTP 200, account created: no, That password is too common. Choose something unique. Avoid dictionary words and number sequences such as \"password\" or \"123456\". Use at least three of: lowercase letters, uppercase letters, digits, symbols.",
+  "  weakcommon     password1234     -> HTTP 200, account created: no, That password is too common. Choose something unique. Avoid dictionary words and number sequences such as \"password\" or \"123456\". Use at least three of: lowercase letters, uppercase letters, digits, symbols.",
+  "  weakqwerty     qwertyuiop12     -> HTTP 200, account created: no, That password is too common. Choose something unique. Avoid dictionary words and number sequences such as \"password\" or \"123456\". Use at least three of: lowercase letters, uppercase letters, digits, symbols.",
+  "  weakstrong     Qm7#kLm2Qz9Rt    -> HTTP 302, account created: yes, (accepted)"
+ ],
+ "build": "cur",
+ "duration_s": 0.2,
+ "db_path": "/workspace/build/runs/cur-A8/secureshop.db"
+}

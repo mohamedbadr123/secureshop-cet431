@@ -1,0 +1,47 @@
+{
+ "script": "lab2_workflow_validation",
+ "lab": "Lab 2.3",
+ "title": "Workflow validation: confirming without paying",
+ "target": "http://127.0.0.1:5000",
+ "database": "/workspace/build/deliver/instance/secureshop.db",
+ "mode": "running instance",
+ "generated_at": "2026-12-23T04:06:23",
+ "checks": [
+  {
+   "id": "W1",
+   "name": "replay the place-order request",
+   "verdict": "BLOCKED",
+   "detail": "orders stayed at 1 after 3 replays: the cart is claimed once",
+   "fix": "",
+   "payload": "",
+   "method": "POST",
+   "path": "/checkout",
+   "status": 200
+  },
+  {
+   "id": "W2",
+   "name": "confirmation step that can be called directly",
+   "verdict": "BLOCKED",
+   "detail": "none of the 5 guessed confirmation endpoints exists",
+   "fix": "",
+   "payload": "",
+   "method": "POST",
+   "path": "/checkout/confirm, /order/confirm, /checkout/complete, ...",
+   "status": null
+  },
+  {
+   "id": "W3",
+   "name": "order created from an empty cart",
+   "verdict": "BLOCKED",
+   "detail": "orders stayed at 1: checkout refuses an empty cart",
+   "fix": "",
+   "payload": "",
+   "method": "POST",
+   "path": "/checkout",
+   "status": null
+  }
+ ],
+ "summary": {
+  "BLOCKED": 3
+ }
+}

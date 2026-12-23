@@ -1,0 +1,92 @@
+{
+ "script": "sql_injection",
+ "lab": "Lab 9",
+ "title": "SQL injection across every input",
+ "target": "http://127.0.0.1:5000",
+ "database": "/workspace/build/deliver/instance/secureshop.db",
+ "mode": "running instance",
+ "generated_at": "2026-12-23T04:06:27",
+ "checks": [
+  {
+   "id": "S1",
+   "name": "search box: tautology",
+   "verdict": "BLOCKED",
+   "detail": "returned 0 products, the same as the control: the payload was searched for as text",
+   "fix": "",
+   "payload": "' OR '1'='1",
+   "method": "GET",
+   "path": "/?q=",
+   "status": 200
+  },
+  {
+   "id": "S2",
+   "name": "search box: comment",
+   "verdict": "BLOCKED",
+   "detail": "returned 0 products, the same as the control: the payload was searched for as text",
+   "fix": "",
+   "payload": "Lamp' --",
+   "method": "GET",
+   "path": "/?q=",
+   "status": 200
+  },
+  {
+   "id": "S3",
+   "name": "search box: UNION to users",
+   "verdict": "BLOCKED",
+   "detail": "returned 0 products, the same as the control: the payload was searched for as text",
+   "fix": "",
+   "payload": "' UNION SELECT id,username,password_hash,1,'x','y',1,0,0 FROM users --",
+   "method": "GET",
+   "path": "/?q=",
+   "status": 200
+  },
+  {
+   "id": "S4",
+   "name": "sign-in username",
+   "verdict": "BLOCKED",
+   "detail": "stayed on the sign-in page: the value was bound, not concatenated",
+   "fix": "bind the username in the query (User.query.filter_by does this)",
+   "payload": "admin' --",
+   "method": "POST",
+   "path": "/auth/login",
+   "status": 302
+  },
+  {
+   "id": "S5",
+   "name": "coupon code",
+   "verdict": "BLOCKED",
+   "detail": "rejected: no coupon answers to that string",
+   "fix": "look the code up with a bound parameter",
+   "payload": "' OR '1'='1",
+   "method": "POST",
+   "path": "/checkout",
+   "status": 200
+  },
+  {
+   "id": "S6",
+   "name": "product id",
+   "verdict": "BLOCKED",
+   "detail": "HTTP 404: the route accepts only an integer",
+   "fix": "keep the int converter on the route",
+   "payload": "1'",
+   "method": "GET",
+   "path": "/product/1%27",
+   "status": 404
+  },
+  {
+   "id": "S7",
+   "name": "database text in responses",
+   "verdict": "INFO",
+   "detail": "no SQL error text appeared in any of the 6 responses",
+   "fix": "",
+   "payload": "",
+   "method": "GET",
+   "path": "(all responses scanned)",
+   "status": null
+  }
+ ],
+ "summary": {
+  "BLOCKED": 6,
+  "INFO": 1
+ }
+}

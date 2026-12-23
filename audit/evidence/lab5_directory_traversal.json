@@ -1,0 +1,36 @@
+{
+ "script": "lab5_directory_traversal",
+ "lab": "Lab 5",
+ "title": "Directory traversal through /static",
+ "target": "http://127.0.0.1:5000",
+ "database": "/workspace/build/deliver/instance/secureshop.db",
+ "mode": "running instance",
+ "generated_at": "2026-12-23T04:06:23",
+ "checks": [
+  {
+   "id": "V1",
+   "name": "file read outside /static",
+   "verdict": "BLOCKED",
+   "detail": "all 8 traversal attempts returned 404 or a file inside static/",
+   "fix": "",
+   "payload": "",
+   "method": "GET",
+   "path": "/static/../config.py, /static/..%2fconfig.py, /static/%2e%2e/config.py, /static/....//config.py, ...",
+   "status": null
+  },
+  {
+   "id": "V2",
+   "name": "traversal through a query parameter",
+   "verdict": "BLOCKED",
+   "detail": "the app takes no file or path parameter anywhere, so there is nothing else to traverse",
+   "fix": "",
+   "payload": "",
+   "method": "GET",
+   "path": "/?file=...",
+   "status": null
+  }
+ ],
+ "summary": {
+  "BLOCKED": 2
+ }
+}

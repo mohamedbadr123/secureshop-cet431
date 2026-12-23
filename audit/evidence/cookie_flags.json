@@ -1,0 +1,59 @@
+{
+ "script": "cookie_flags",
+ "lab": "Lab 9",
+ "title": "Cookie flags and logout",
+ "target": "http://127.0.0.1:5000",
+ "database": "/workspace/build/deliver/instance/secureshop.db",
+ "mode": "running instance",
+ "generated_at": "2026-12-23T04:06:18",
+ "checks": [
+  {
+   "id": "K-HttpOnly",
+   "name": "HttpOnly on the session cookie",
+   "verdict": "BLOCKED",
+   "detail": "present in the Set-Cookie header",
+   "fix": "",
+   "payload": "",
+   "method": "POST",
+   "path": "/auth/login",
+   "status": 302
+  },
+  {
+   "id": "K-SameSite",
+   "name": "SameSite on the session cookie",
+   "verdict": "BLOCKED",
+   "detail": "present in the Set-Cookie header",
+   "fix": "",
+   "payload": "",
+   "method": "POST",
+   "path": "/auth/login",
+   "status": 302
+  },
+  {
+   "id": "K-Secure",
+   "name": "Secure flag on the session cookie",
+   "verdict": "INFO",
+   "detail": "not set, which is expected over plain HTTP: the flag is switched on with SESSION_COOKIE_SECURE=true when the app runs behind HTTPS",
+   "fix": "",
+   "payload": "",
+   "method": "POST",
+   "path": "/auth/login",
+   "status": 302
+  },
+  {
+   "id": "K-logout",
+   "name": "the session survives logout",
+   "verdict": "BLOCKED",
+   "detail": "HTTP 302 with the old cookie: the session is gone",
+   "fix": "",
+   "payload": "",
+   "method": "POST",
+   "path": "/auth/logout",
+   "status": 302
+  }
+ ],
+ "summary": {
+  "BLOCKED": 3,
+  "INFO": 1
+ }
+}

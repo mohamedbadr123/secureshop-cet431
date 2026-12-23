@@ -1,0 +1,294 @@
+{
+ "id": "A3",
+ "title": "Unlimited password guessing against a known account",
+ "objective": "Submit many wrong passwords for one account and keep going until the right one lands.",
+ "steps": [
+  {
+   "n": 1,
+   "label": "POST /auth/register (username=victim01)",
+   "method": "POST",
+   "path": "/auth/register",
+   "status": 200,
+   "request_body": "username=victim01&email=victim01@example.com&full_name=Victim01&password=Zt7#kLm2Qz9Rt&password2=Zt7#kLm2Qz9Rt",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=eyJjc3JmX3Rva2VuIjoiN2IzMjY1Mjk2NDE3MDVhMGZlZTgxOTQ1ODQxYWUzYmE4ODQ2YzM1NSJ9.ayquvA.z5BKhODm3c0mmZwJQqO20FjzEis; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "\ufeff Login \u2013 SecureShop SecureShop Products Login Register Registration successful! You can now log in. Welcome coupon SIGNUP30 (30% off) is now in your account. Login Username Password Remember Me Don't have an account? Register SecureShop \u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a special discount coupon instantly. Subscribe",
+   "note": ""
+  },
+  {
+   "n": 2,
+   "label": "POST /auth/login attempt 1/12 (password='password')",
+   "method": "POST",
+   "path": "/auth/login",
+   "status": 302,
+   "request_body": "username=victim01&password=password",
+   "response_headers": {
+    "Location": "/auth/login",
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=.eJwNxVEOgjAMANCrLP0mZoMMNm7gGQwhHWvViJtpUT8Id9f383aYeUW9kcJ42cFs_yBjuZJAA-fywfWezVtJCj7JVDEvVP1WySeYjqmBRYXnrT6owAgtso2YUmx96K2PDn0YknVDYO-6nnOkjhZmOH52iyZ_.ayquvA.xGB_mQWAj-GST2BqEV_Bq11DXQE; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Redirecting... Redirecting... You should be redirected automatically to the target URL: /auth/login . If not, click the link.",
+   "note": "Invalid username or password."
+  },
+  {
+   "n": 3,
+   "label": "POST /auth/login attempt 2/12 (password='admin')",
+   "method": "POST",
+   "path": "/auth/login",
+   "status": 302,
+   "request_body": "username=victim01&password=admin",
+   "response_headers": {
+    "Location": "/auth/login",
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=.eJwNxVEOgjAMANCrLP0mZoMMNm7gGQwhHWvViJtpUT8Id9f383aYeUW9kcJ42cFs_yBjuZJAA-fywfWezVtJCj7JVDEvVP1WySeYjqmBRYXnrT6owAgtso2YUmx96K2PDn0YknVDYO-6nnOkjhZmOH52iyZ_.ayquvA.xGB_mQWAj-GST2BqEV_Bq11DXQE; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Redirecting... Redirecting... You should be redirected automatically to the target URL: /auth/login . If not, click the link.",
+   "note": "Invalid username or password."
+  },
+  {
+   "n": 4,
+   "label": "POST /auth/login attempt 3/12 (password='letmein')",
+   "method": "POST",
+   "path": "/auth/login",
+   "status": 302,
+   "request_body": "username=victim01&password=letmein",
+   "response_headers": {
+    "Location": "/auth/login",
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=.eJwNxVEOgjAMANCrLP0mZoMMNm7gGQwhHWvViJtpUT8Id9f383aYeUW9kcJ42cFs_yBjuZJAA-fywfWezVtJCj7JVDEvVP1WySeYjqmBRYXnrT6owAgtso2YUmx96K2PDn0YknVDYO-6nnOkjhZmOH52iyZ_.ayquvA.xGB_mQWAj-GST2BqEV_Bq11DXQE; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Redirecting... Redirecting... You should be redirected automatically to the target URL: /auth/login . If not, click the link.",
+   "note": "Invalid username or password."
+  },
+  {
+   "n": 5,
+   "label": "POST /auth/login attempt 4/12 (password='qwerty')",
+   "method": "POST",
+   "path": "/auth/login",
+   "status": 302,
+   "request_body": "username=victim01&password=qwerty",
+   "response_headers": {
+    "Location": "/auth/login",
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=.eJwNxVEOgjAMANCrLP0mZoMMNm7gGQwhHWvViJtpUT8Id9f383aYeUW9kcJ42cFs_yBjuZJAA-fywfWezVtJCj7JVDEvVP1WySeYjqmBRYXnrT6owAgtso2YUmx96K2PDn0YknVDYO-6nnOkjhZmOH52iyZ_.ayquvA.xGB_mQWAj-GST2BqEV_Bq11DXQE; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Redirecting... Redirecting... You should be redirected automatically to the target URL: /auth/login . If not, click the link.",
+   "note": "Invalid username or password."
+  },
+  {
+   "n": 6,
+   "label": "POST /auth/login attempt 5/12 (password='Summer2024!')",
+   "method": "POST",
+   "path": "/auth/login",
+   "status": 302,
+   "request_body": "username=victim01&password=Summer2024!",
+   "response_headers": {
+    "Location": "/auth/login",
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=.eJwNxVEOgjAMANCrLP0mZoMMNm7gGQwhHWvViJtpUT8Id9f383aYeUW9kcJ42cFs_yBjuZJAA-fywfWezVtJCj7JVDEvVP1WySeYjqmBRYXnrT6owAgtso2YUmx96K2PDn0YknVDYO-6nnOkjhZmOH52iyZ_.ayquvA.xGB_mQWAj-GST2BqEV_Bq11DXQE; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "Redirecting... Redirecting... You should be redirected automatically to the target URL: /auth/login . If not, click the link.",
+   "note": "Invalid username or password."
+  },
+  {
+   "n": 7,
+   "label": "POST /auth/login attempt 6/12 (password='Shop1234!')",
+   "method": "POST",
+   "path": "/auth/login",
+   "status": 429,
+   "request_body": "username=victim01&password=Shop1234!",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=eyJjc3JmX3Rva2VuIjoiMmFmMDlhYmI5MjU4NjA1OTFhNTg3YjAxNzhmNTEzNmZkOWUzZWNmZiJ9.ayquvA.2A_D-afmQ-y8F2hy6UY9Q9DwPC4; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "\ufeff Login \u2013 SecureShop SecureShop Products Login Register Too many sign-in attempts. Wait a few minutes and try again. Login Username Password Remember Me Don't have an account? Register SecureShop \u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a special discount coupon instantly. Subscribe",
+   "note": "Too many sign-in attempts. Wait a few minutes and try again."
+  },
+  {
+   "n": 8,
+   "label": "POST /auth/login attempt 7/12 (password='Admin1234')",
+   "method": "POST",
+   "path": "/auth/login",
+   "status": 429,
+   "request_body": "username=victim01&password=Admin1234",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=eyJjc3JmX3Rva2VuIjoiMmFmMDlhYmI5MjU4NjA1OTFhNTg3YjAxNzhmNTEzNmZkOWUzZWNmZiJ9.ayquvA.2A_D-afmQ-y8F2hy6UY9Q9DwPC4; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "\ufeff Login \u2013 SecureShop SecureShop Products Login Register Too many sign-in attempts. Wait a few minutes and try again. Login Username Password Remember Me Don't have an account? Register SecureShop \u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a special discount coupon instantly. Subscribe",
+   "note": "Too many sign-in attempts. Wait a few minutes and try again."
+  },
+  {
+   "n": 9,
+   "label": "POST /auth/login attempt 8/12 (password='welcome1')",
+   "method": "POST",
+   "path": "/auth/login",
+   "status": 429,
+   "request_body": "username=victim01&password=welcome1",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=eyJjc3JmX3Rva2VuIjoiMmFmMDlhYmI5MjU4NjA1OTFhNTg3YjAxNzhmNTEzNmZkOWUzZWNmZiJ9.ayquvA.2A_D-afmQ-y8F2hy6UY9Q9DwPC4; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "\ufeff Login \u2013 SecureShop SecureShop Products Login Register Too many sign-in attempts. Wait a few minutes and try again. Login Username Password Remember Me Don't have an account? Register SecureShop \u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a special discount coupon instantly. Subscribe",
+   "note": "Too many sign-in attempts. Wait a few minutes and try again."
+  },
+  {
+   "n": 10,
+   "label": "POST /auth/login attempt 9/12 (password='securepass')",
+   "method": "POST",
+   "path": "/auth/login",
+   "status": 429,
+   "request_body": "username=victim01&password=securepass",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=eyJjc3JmX3Rva2VuIjoiMmFmMDlhYmI5MjU4NjA1OTFhNTg3YjAxNzhmNTEzNmZkOWUzZWNmZiJ9.ayquvA.2A_D-afmQ-y8F2hy6UY9Q9DwPC4; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "\ufeff Login \u2013 SecureShop SecureShop Products Login Register Too many sign-in attempts. Wait a few minutes and try again. Login Username Password Remember Me Don't have an account? Register SecureShop \u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a special discount coupon instantly. Subscribe",
+   "note": "Too many sign-in attempts. Wait a few minutes and try again."
+  },
+  {
+   "n": 11,
+   "label": "POST /auth/login attempt 10/12 (password='shopsupply1')",
+   "method": "POST",
+   "path": "/auth/login",
+   "status": 429,
+   "request_body": "username=victim01&password=shopsupply1",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=eyJjc3JmX3Rva2VuIjoiMmFmMDlhYmI5MjU4NjA1OTFhNTg3YjAxNzhmNTEzNmZkOWUzZWNmZiJ9.ayquvA.2A_D-afmQ-y8F2hy6UY9Q9DwPC4; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "\ufeff Login \u2013 SecureShop SecureShop Products Login Register Too many sign-in attempts. Wait a few minutes and try again. Login Username Password Remember Me Don't have an account? Register SecureShop \u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a special discount coupon instantly. Subscribe",
+   "note": "Too many sign-in attempts. Wait a few minutes and try again."
+  },
+  {
+   "n": 12,
+   "label": "POST /auth/login attempt 11/12 (password='Password1')",
+   "method": "POST",
+   "path": "/auth/login",
+   "status": 429,
+   "request_body": "username=victim01&password=Password1",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=eyJjc3JmX3Rva2VuIjoiMmFmMDlhYmI5MjU4NjA1OTFhNTg3YjAxNzhmNTEzNmZkOWUzZWNmZiJ9.ayquvA.2A_D-afmQ-y8F2hy6UY9Q9DwPC4; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "\ufeff Login \u2013 SecureShop SecureShop Products Login Register Too many sign-in attempts. Wait a few minutes and try again. Login Username Password Remember Me Don't have an account? Register SecureShop \u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a special discount coupon instantly. Subscribe",
+   "note": "Too many sign-in attempts. Wait a few minutes and try again."
+  },
+  {
+   "n": 13,
+   "label": "POST /auth/login attempt 12/12 (password='letmein2')",
+   "method": "POST",
+   "path": "/auth/login",
+   "status": 429,
+   "request_body": "username=victim01&password=letmein2",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=eyJjc3JmX3Rva2VuIjoiMmFmMDlhYmI5MjU4NjA1OTFhNTg3YjAxNzhmNTEzNmZkOWUzZWNmZiJ9.ayquvA.2A_D-afmQ-y8F2hy6UY9Q9DwPC4; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "\ufeff Login \u2013 SecureShop SecureShop Products Login Register Too many sign-in attempts. Wait a few minutes and try again. Login Username Password Remember Me Don't have an account? Register SecureShop \u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a special discount coupon instantly. Subscribe",
+   "note": "Too many sign-in attempts. Wait a few minutes and try again."
+  },
+  {
+   "n": 14,
+   "label": "POST /auth/login with the correct password",
+   "method": "POST",
+   "path": "/auth/login",
+   "status": 429,
+   "request_body": "username=victim01&password=Zt7#kLm2Qz9Rt",
+   "response_headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Set-Cookie": "session=<redacted>; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/, session=eyJjc3JmX3Rva2VuIjoiMmFmMDlhYmI5MjU4NjA1OTFhNTg3YjAxNzhmNTEzNmZkOWUzZWNmZiJ9.ayquvA.2A_D-afmQ-y8F2hy6UY9Q9DwPC4; HttpOnly; Path=/; SameSite=Lax"
+   },
+   "response_body": "\ufeff Login \u2013 SecureShop SecureShop Products Login Register Too many sign-in attempts. Wait a few minutes and try again. Login Username Password Remember Me Don't have an account? Register SecureShop \u2013 CET431 Software Security Project (Phase 2) | Flask + Bootstrap + SQLite Subscribe to our newsletter Get a special discount coupon instantly. Subscribe",
+   "note": "Shows whether the guessing loop was stopped before a correct guess could land."
+  }
+ ],
+ "db": {
+  "attempts": [
+   {
+    "attempt": 1,
+    "status": 302,
+    "location": "/auth/login",
+    "message": "Invalid username or password."
+   },
+   {
+    "attempt": 2,
+    "status": 302,
+    "location": "/auth/login",
+    "message": "Invalid username or password."
+   },
+   {
+    "attempt": 3,
+    "status": 302,
+    "location": "/auth/login",
+    "message": "Invalid username or password."
+   },
+   {
+    "attempt": 4,
+    "status": 302,
+    "location": "/auth/login",
+    "message": "Invalid username or password."
+   },
+   {
+    "attempt": 5,
+    "status": 302,
+    "location": "/auth/login",
+    "message": "Invalid username or password."
+   },
+   {
+    "attempt": 6,
+    "status": 429,
+    "location": "",
+    "message": "Too many sign-in attempts. Wait a few minutes and try again."
+   },
+   {
+    "attempt": 7,
+    "status": 429,
+    "location": "",
+    "message": "Too many sign-in attempts. Wait a few minutes and try again."
+   },
+   {
+    "attempt": 8,
+    "status": 429,
+    "location": "",
+    "message": "Too many sign-in attempts. Wait a few minutes and try again."
+   },
+   {
+    "attempt": 9,
+    "status": 429,
+    "location": "",
+    "message": "Too many sign-in attempts. Wait a few minutes and try again."
+   },
+   {
+    "attempt": 10,
+    "status": 429,
+    "location": "",
+    "message": "Too many sign-in attempts. Wait a few minutes and try again."
+   },
+   {
+    "attempt": 11,
+    "status": 429,
+    "location": "",
+    "message": "Too many sign-in attempts. Wait a few minutes and try again."
+   },
+   {
+    "attempt": 12,
+    "status": 429,
+    "location": "",
+    "message": "Too many sign-in attempts. Wait a few minutes and try again."
+   }
+  ],
+  "correct_password_accepted": false
+ },
+ "verdict": "BLOCKED",
+ "notes": [
+  "Victim account victim01 created with a 12-character password.",
+  "5 of 12 guessing attempts were processed (no 429); first throttle appeared at attempt 6.",
+  "Correct password submitted after the guessing loop: HTTP 429 ->  (not signed in)"
+ ],
+ "build": "cur",
+ "duration_s": 0.7,
+ "db_path": "/workspace/build/runs/cur-A3/secureshop.db"
+}

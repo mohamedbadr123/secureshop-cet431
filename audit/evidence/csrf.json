@@ -1,0 +1,47 @@
+{
+ "script": "csrf",
+ "lab": "Lab 5",
+ "title": "CSRF: a forged request from another origin",
+ "target": "http://127.0.0.1:5000",
+ "database": "/workspace/build/deliver/instance/secureshop.db",
+ "mode": "running instance",
+ "generated_at": "2026-12-23T04:06:19",
+ "checks": [
+  {
+   "id": "R1",
+   "name": "forged profile update from another origin",
+   "verdict": "BLOCKED",
+   "detail": "HTTP 302, nothing changed: the token is required",
+   "fix": "",
+   "payload": "full_name=Owned&email=attacker@evil.example",
+   "method": "POST",
+   "path": "/account/profile",
+   "status": 302
+  },
+  {
+   "id": "R2",
+   "name": "state change over GET",
+   "verdict": "BLOCKED",
+   "detail": "HTTP 405 and no cart row: the route is POST-only",
+   "fix": "",
+   "payload": "",
+   "method": "GET",
+   "path": "/cart/add/5?quantity=1",
+   "status": 405
+  },
+  {
+   "id": "R3",
+   "name": "session cookie SameSite",
+   "verdict": "BLOCKED",
+   "detail": "SameSite is set: Lax",
+   "fix": "set SESSION_COOKIE_SAMESITE=Lax or Strict (config.py does this)",
+   "payload": "",
+   "method": "POST",
+   "path": "/auth/login",
+   "status": 302
+  }
+ ],
+ "summary": {
+  "BLOCKED": 3
+ }
+}
